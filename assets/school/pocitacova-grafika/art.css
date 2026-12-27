@@ -123,14 +123,6 @@
   transform: translate(calc(-1 * var(--cx)), calc(-1 * var(--cy)));
   transform-origin: var(--cx) var(--cy);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .mockups img {
-    transition: scale 0.4s;
-  }
-  .mockups .shot:hover img {
-    scale: 1.022;
-  }
-}
 @container (max-width: 630px) {
   .art-pages > section {
     padding: 5cqw 3.5cqw;
