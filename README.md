@@ -105,6 +105,17 @@ v `assets/school/cestovni-denicek/`. APK a zdroje pro Android se nepublikují.
 Ovládání v místním náhledu ověříš příkazem
 `node tests/diary.cjs http://127.0.0.1:4173/ chromium`.
 
+### Počítačová grafika
+
+Druhá karta ve Školních projektech obsahuje pět stran s plakáty a etiketami
+Aqualora. Kliknutím na obrázek otevřeš detail. Mezi 18 obrázky se posouváš
+šipkami nebo tahem prstu. Lupa přepíná zvětšení a Esc zavře detail.
+
+Rozvržení a výřezy řídí `js/school-art.js`. V adresáři
+`assets/school/pocitacova-grafika/` jsou původní obrázky WebP z HTML,
+náhled první strany PDF a styly galerie. Obrázky se načítají postupně
+při procházení projektu.
+
 ### Classic Fitness
 
 Pro další manuál přidej kartu do `.project-grid` v `index.html` a pod stejným

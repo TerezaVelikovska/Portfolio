@@ -1,0 +1,158 @@
+const root = './assets/school/pocitacova-grafika/';
+
+// Original WebPs are 2160 px wide. The optional crop gives the focal point
+// and rendered size in percentages for the mockup grids only.
+const images = [
+  ['Svět skrz objektiv', 3055],
+  ['Budoucnost robotiky', 3055],
+  ['Fotografický plakát držený za horní okraj', 1440, [50.6667, 50.0, 240.6417, 125.523]],
+  ['Fotografický plakát v rukou při pohledu ze strany', 1440, [49.5556, 51.3333, 121.7203, 121.9512]],
+  ['Fotografický plakát natočený před obličejem', 1440, [50.6667, 49.5, 116.9743, 117.1875]],
+  ['Plakát o robotice držený za horní okraj', 1620, [52.0, 52.0, 242.2774, 142.1801]],
+  ['Dvojice plakátů na technologický workshop', 1620, [51.75, 52.0, 114.7447, 129.3103]],
+  ['Plakát o robotice držený po stranách', 1620, [50.75, 55.6667, 126.1432, 142.1801]],
+  ['Aqualora – nesycená', 630],
+  ['Aqualora – sycená', 630],
+  ['Aqualora – jemně sycená', 630],
+  ['Aqualora – citrónová', 630],
+  ['Aqualora – jahodová', 630],
+  ['Jahodová a citrónová voda Aqualora', 1440, [50.8889, 50.3333, 128.5714, 132.7434]],
+  ['Sycená voda Aqualora, přední a zadní strana etikety', 1440, [48.0, 50.6667, 130.3215, 134.5291]],
+  ['Nesycená voda Aqualora', 1440, [48.0, 51.5, 172.546, 117.1875]],
+  ['Jemně sycená voda Aqualora', 1440, [47.1111, 51.3333, 192.3077, 131.0044]],
+  ['Jahodová voda Aqualora', 1440, [47.5556, 50.0, 183.2248, 124.4813]],
+];
+
+function shot(number) {
+  const [alt, height, crop] = images[number - 1];
+  const src = root + String(number).padStart(2, '0') + '.webp';
+  const style = crop
+    ? `style="--cx:${crop[0]}%;--cy:${crop[1]}%;--cw:${crop[2]}%;--ch:${crop[3]}%"`
+    : '';
+  return `<button class="shot" type="button" aria-label="Zvětšit – ${alt}" aria-haspopup="dialog">
+    <img alt="${alt}" width="2160" height="${height}" data-src="${src}" ${style} draggable="false" decoding="async">
+  </button>`;
+}
+
+function board(name, numbers, title, caption, tool) {
+  const heading = caption
+    ? `<header><h2>${title}</h2><p>${caption}<span>${tool}</span></p></header>`
+    : '';
+  return `<section class="${name}" aria-label="${title}">
+    ${heading}
+    <div class="art-grid${caption ? ' mockups' : ''}">${numbers.map(shot).join('')}</div>
+  </section>`;
+}
+
+function addDetail(reader, shots) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'art-detail';
+  dialog.setAttribute('aria-label', 'Zvětšená ukázka');
+  dialog.innerHTML = `
+    <div class="art-view"><img alt="" draggable="false"></div>
+    <div class="art-bar">
+      <button type="button" data-prev aria-label="Předchozí obrázek"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <output aria-live="polite"></output>
+      <button type="button" data-next aria-label="Další obrázek"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button type="button" data-zoom aria-label="Přiblížit" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8"/><path class="plus" d="M10 6v8"/></svg></button>
+      <button type="button" data-close aria-label="Zavřít" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>`;
+  reader.append(dialog);
+  const view = dialog.querySelector('.art-view');
+  const image = view.querySelector('img');
+  const zoom = dialog.querySelector('[data-zoom]');
+  const counter = dialog.querySelector('output');
+  let current, start;
+
+  function setZoom(on) {
+    view.classList.toggle('enlarged', on);
+    zoom.setAttribute('aria-pressed', String(on));
+    zoom.setAttribute('aria-label', on ? 'Oddálit' : 'Přiblížit');
+    view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+    view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
+  }
+  function show(index) {
+    current = (index + shots.length) % shots.length;
+    const source = shots[current].firstElementChild;
+    image.alt = source.alt;
+    image.width = source.getAttribute('width');
+    image.height = source.getAttribute('height');
+    image.src = source.dataset.src;
+    counter.textContent = current + 1 + ' / ' + shots.length;
+    if (!dialog.open) dialog.showModal();
+    setZoom(false);
+  }
+
+  shots.forEach((button, index) => button.addEventListener('click', () => show(index)));
+  dialog.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
+  dialog.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  function toggle() {
+    setZoom(!view.classList.contains('enlarged'));
+  }
+  zoom.addEventListener('click', toggle);
+  image.addEventListener('click', toggle);
+  dialog.addEventListener('keydown', (event) => {
+    // Let the native dialog handle Escape without activating the room or reader.
+    event.stopPropagation();
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  view.addEventListener(
+    'touchstart',
+    (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    },
+    { passive: true }
+  );
+  view.addEventListener('touchend', (event) => {
+    if (!start || view.classList.contains('enlarged')) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+    start = null;
+  });
+  return dialog;
+}
+
+export function mount(pages, reader) {
+  pages.classList.add('art-pages');
+  pages.innerHTML = [
+    board('posters', [1, 2], 'Plakáty pro školní akce'),
+    board('photo', [3, 4, 5], 'Svět skrz objektiv', 'Plakát pro školní akci', 'Adobe Photoshop'),
+    board('tech', [6, 7, 8], 'Budoucnost robotiky', 'Plakát pro školní akci', 'Adobe Photoshop'),
+    board('labels', [9, 10, 11, 12, 13], 'Etikety Aqualora'),
+    board(
+      'water',
+      [14, 15, 16, 17, 18],
+      'Aqualora',
+      'Návrh etiket na PET lahve s vodou',
+      'Adobe Illustrator'
+    ),
+  ].join('');
+  const dialog = addDetail(reader, pages.querySelectorAll('.shot'));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.src = target.dataset.src;
+        observer.unobserve(target);
+      }
+    },
+    { root: reader, rootMargin: '100px 0px' }
+  );
+  return {
+    resume() {
+      for (const img of pages.querySelectorAll('img:not([src])')) observer.observe(img);
+    },
+    pause() {
+      observer.disconnect();
+    },
+    destroy() {
+      dialog.close();
+    },
+  };
+}

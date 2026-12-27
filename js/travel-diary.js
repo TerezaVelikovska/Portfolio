@@ -3,26 +3,6 @@ const splash = root + 'splash.svg';
 const poster = root + 'splash.webp';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Only request the project stylesheet, font and illustrations when the card is opened.
-let styles;
-export function loadStyles() {
-  if (!styles) {
-    styles = new Promise((resolve, reject) => {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = root + 'diary.css';
-      link.onload = resolve;
-      link.onerror = () => {
-        link.remove();
-        styles = null;
-        reject(new Error('Diary stylesheet unavailable'));
-      };
-      document.head.append(link);
-    });
-  }
-  return styles;
-}
-
 // Category order and initial lists from the Android release, with spelling corrected.
 const categories = [
   [

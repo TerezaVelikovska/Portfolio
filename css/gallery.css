@@ -191,6 +191,11 @@ body[data-view='desktop'] .gallery .reader {
   height: auto;
   border: 2px inset white;
 }
+#school .project img {
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+  background: #f7f7f5;
+}
 .project span,
 .project small {
   display: block;

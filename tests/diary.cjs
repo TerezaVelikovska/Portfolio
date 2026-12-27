@@ -33,21 +33,64 @@ async function checkDemo(lists, activate) {
   assert.equal(await categories.count(), 10);
 }
 
-async function checkReader(win, activate) {
-  const reader = win.locator('.reader');
-  const sections = reader.locator('.diary-pages > section');
-  await sections.nth(3).waitFor({ state: 'attached' });
-  assert.equal(await sections.count(), 4);
+async function checkLayers(win) {
   const glass = win.locator('.crt');
   assert.deepEqual(await glass.boundingBox(), await win.boundingBox());
   assert(
-    await reader.evaluate((el) => {
+    await win.locator('.reader').evaluate((el) => {
       const overlay = el.closest('.gallery').querySelector('.crt');
       return Number(getComputedStyle(el).zIndex) > Number(getComputedStyle(overlay).zIndex);
     }),
     'The CRT overlay should sit below the project'
   );
+}
 
+async function checkArt(page, win, activate) {
+  const card = win.locator('[data-project="cestovni-denicek"] + [data-project="pocitacova-grafika"]');
+  assert.equal(await card.locator('span').textContent(), 'Počítačová grafika');
+  await activate(card);
+  const sections = win.locator('.art-pages > section');
+  await sections.first().waitFor();
+  assert.equal(await sections.count(), 5);
+  await checkLayers(win);
+  const shots = sections.locator('button.shot');
+  assert.equal(await shots.count(), 18);
+  await activate(shots.nth(1));
+  const detail = win.locator('dialog.art-detail');
+  const image = detail.locator('img');
+  await image.waitFor();
+  async function checkImage(index) {
+    await image.evaluate((img) => img.decode());
+    assert.equal(
+      await image.getAttribute('alt'),
+      await shots.nth(index).locator('img').getAttribute('alt')
+    );
+  }
+  await checkImage(1);
+  const zoom = detail.locator('[data-zoom]');
+  await activate(zoom);
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'true');
+  assert(await image.evaluate((img) => img.width > img.parentElement.clientWidth));
+  await activate(detail.locator('[data-next]'));
+  await checkImage(2);
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'false');
+  await page.keyboard.press('Escape');
+  await detail.waitFor({ state: 'hidden' });
+  assert.equal(await page.getAttribute('body', 'data-view'), 'desktop');
+  await win.locator('.page-picker select').selectOption({ index: 4 });
+  await win.locator('.page-next:disabled').waitFor();
+  assert(await win.locator('.reader').evaluate((el) => el.scrollTop > 0));
+  await activate(win.locator('.projects-back'));
+  await card.waitFor();
+  await page.locator('.screen > .crt').waitFor();
+}
+
+async function checkReader(win, activate) {
+  const reader = win.locator('.reader');
+  const sections = reader.locator('.diary-pages > section');
+  await sections.nth(3).waitFor({ state: 'attached' });
+  assert.equal(await sections.count(), 4);
+  await checkLayers(win);
   const tools = win.locator('.reader-tools');
   const picker = tools.locator('select');
   const next = tools.locator('.page-next');
@@ -130,13 +173,18 @@ async function check(browser, width, height) {
     await activate(win.locator('.projects-back'));
     await card.waitFor();
     await page.locator('.screen > .crt').waitFor();
+    assert(
+      !assets.some((path) => path.includes('/pocitacova-grafika/') && !path.endsWith('/cover.webp')),
+      'Artwork loaded before opening Počítačová grafika'
+    );
+    await checkArt(page, win, activate);
     await activate(card);
     await win.locator('.diary-pages').waitFor();
     await activate(win.locator('.close'));
     await win.waitFor({ state: 'hidden' });
     await page.locator('.screen > .crt').waitFor();
     assert.deepEqual(errors, []);
-    console.log('Passed travel diary', engine, width, height);
+    console.log('Passed school projects', engine, width, height);
   } finally {
     await page.close();
   }

@@ -147,6 +147,25 @@ export function setupGalleries(screenElement) {
   }
 }
 
+// Only request a project stylesheet once the card is opened.
+function loadStyles(project) {
+  if (!project.styles) {
+    project.styles = new Promise((resolve, reject) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = project.stylesheet;
+      link.onload = resolve;
+      link.onerror = () => {
+        link.remove();
+        project.styles = null;
+        reject(new Error('Project stylesheet unavailable'));
+      };
+      document.head.append(link);
+    });
+  }
+  return project.styles;
+}
+
 function setupReader(gallery, follow, screenElement, crt) {
   const grid = gallery.querySelector('.project-grid');
   const tools = gallery.querySelector('.reader-tools');
@@ -162,7 +181,13 @@ function setupReader(gallery, follow, screenElement, crt) {
   const projects = {
     'cestovni-denicek': {
       pages: ['Cestovní deníček', 'První spuštění', 'Seznamy na cestu', 'Ilustrace'],
+      stylesheet: './assets/school/cestovni-denicek/diary.css',
       load: () => import('./travel-diary.js'),
+    },
+    'pocitacova-grafika': {
+      pages: ['Plakáty', 'Svět skrz objektiv', 'Budoucnost robotiky', 'Etikety Aqualora', 'Aqualora'],
+      stylesheet: './assets/school/pocitacova-grafika/art.css',
+      load: () => import('./school-art.js'),
     },
     'classic-fitness': {
       revision: 2,
@@ -241,7 +266,7 @@ function setupReader(gallery, follow, screenElement, crt) {
   );
 
   function suspendReader() {
-    interactive?.pause();
+    interactive?.pause?.();
     pageObserver.disconnect();
     pageObserver.takeRecords();
     visibleVideos.forEach((video) => video.pause());
@@ -250,7 +275,7 @@ function setupReader(gallery, follow, screenElement, crt) {
 
   function observePages() {
     if (!pages || document.hidden || document.body.dataset.view !== 'desktop') return;
-    if (interactive) interactive.resume();
+    if (interactive) interactive.resume?.();
     else for (const page of pages.children) pageObserver.observe(page);
   }
 
@@ -373,8 +398,7 @@ function setupReader(gallery, follow, screenElement, crt) {
       caption.textContent = caption.dataset.original;
       card.setAttribute('aria-busy', 'true');
       try {
-        module = await project.load();
-        await module.loadStyles();
+        [module] = await Promise.all([project.load(), loadStyles(project)]);
       } catch {
         if (request === pending) caption.textContent = 'Načtení se nezdařilo. Zkus to znovu.';
         return;
