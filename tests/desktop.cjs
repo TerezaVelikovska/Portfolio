@@ -471,7 +471,7 @@ async function check(browser, width, height) {
   await action(win.locator('.greeting button'));
   await win.waitFor({ state: 'hidden' });
   assert.equal(await task.count(), 0);
-  await checkPlayer(page, action);
+  if (await page.locator('.shortcut[aria-controls="video"]').count()) await checkPlayer(page, action);
   const startButton = page.locator('.start-mark');
   const command = async (name) => {
     await action(startButton);

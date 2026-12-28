@@ -58,7 +58,7 @@ objektů použij třídu `.interaction-label` s písmem Tereza Hand z autorskéh
 
 ## Ovládání
 
-Na ploše jsou čtyři ikony. **Grafika**, **Školní projekty**, **Video** a **Hello World** otevřou svá okna
+Na ploše jsou tři ikony. **Grafika**, **Školní projekty** a **Hello World** otevřou svá okna
 jedním kliknutím, klepnutím nebo klávesou Enter. Stejně je obnovíš po minimalizaci.
 Animaci spustíš najetím myší,
 přidržením prstu nebo přechodem tabulátorem. Při omezení pohybu v systému
@@ -145,9 +145,10 @@ a konec. Horní jezdec ovládá čas, spodní hlasitost videa. Při minimalizaci
 přehrávání pokračuje. Dvojklikem na modrou lištu nebo tlačítkem se čtverečkem
 okno zvětšíš na celou plochu a stejným způsobem ho zase zmenšíš.
 
-Dokud v `index.html` nemá prvek `<video>` zdroj, běží jen časová osa
-o délce `data-preview-duration` v sekundách. Po přidání souboru stačí do
-stejného prvku vložit atribut `src="./assets/video.mp4"` s odpovídající cestou.
+Dokud přehrávač nemá zdroj videa, jeho ikona se v obou jazycích skryje.
+Pro obnovení ulož nahrávku do `assets/video.mp4` a v `index.html` přidej prvku
+`<video>` v okně `#video` atribut `src="./assets/video.mp4"`. Ikona se automaticky
+vrátí mezi Školní projekty a Hello World.
 Skript `js/player.js` pak používá skutečnou délku, čas i zvuk nahrávky.
 Původní návrh je v `sources/video_me.svg`, samostatná tlačítka a nadpis
 v `assets/player.svg`. Rozložení přehrávače uprav v `css/player.css`.

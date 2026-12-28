@@ -14,6 +14,14 @@ export function setupDesktop() {
     document.querySelector('.tasks')
   );
 
+  // Keep the original shortcut order, but don't offer an empty player.
+  const player = document.getElementById('video');
+  if (player.querySelector('video[src], video source[src]')) {
+    setupPlayer(player);
+  } else {
+    document.querySelector('.shortcut[aria-controls="video"]').remove();
+  }
+
   for (const shortcut of document.querySelectorAll('.shortcut[aria-controls]')) {
     const win = document.getElementById(shortcut.getAttribute('aria-controls'));
     shortcut.addEventListener('click', () => {
@@ -23,7 +31,6 @@ export function setupDesktop() {
   }
 
   setupGalleries(screenElement);
-  setupPlayer(document.getElementById('video'));
   setupStartMenu(manager, stopDesktop);
 
   // Decode the wallpaper during the camera move. Keep one desktop across visits.

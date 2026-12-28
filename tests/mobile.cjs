@@ -83,6 +83,17 @@ async function run() {
       await page.locator('[data-command="' + item + '"]').tap();
     };
     await enter();
+    const hasVideo = (await page.locator('#video video[src], #video video source[src]').count()) > 0;
+    assert.deepEqual(await page.locator('.shortcut .caption').allTextContents(), [
+      'Graphic design',
+      'School projects',
+      ...(hasVideo ? ['Video'] : []),
+      'Hello World',
+    ]);
+    assert.equal(
+      requests.some((path) => path.endsWith('/icons/youtube.svg')),
+      hasVideo
+    );
     await command('credits');
     await page.locator('#credits').waitFor();
     assert.equal(await page.locator('#credits li b').first().textContent(), 'Room');

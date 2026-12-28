@@ -11,15 +11,16 @@ module.exports = async function checkIcons(page, touch, reduced) {
   const panel = page.locator('.shortcuts');
   const icons = panel.locator('.shortcut');
   const active = panel.locator('[data-active]');
-  const names = Object.keys(motions);
+  const hasVideo = (await page.locator('#video video[src], #video video source[src]').count()) > 0;
+  const names = Object.keys(motions).filter((name) => name !== 'youtube' || hasVideo);
   assert.deepEqual(await icons.evaluateAll((list) => list.map((el) => el.dataset.icon)), names);
   assert.deepEqual(await panel.locator('.caption').allTextContents(), [
     'Grafika',
     'Školní projekty',
-    'Video',
+    ...(hasVideo ? ['Video'] : []),
     'Hello World',
   ]);
-  assert.equal(await panel.locator('svg').count(), 3);
+  assert.equal(await panel.locator('svg').count(), names.length - 1);
   assert.equal(await panel.locator('img').count(), 1);
   assert(await page.evaluate(() => document.fonts.check('600 18px "Pixelify Sans"', 'Školní projekty')));
   const labelStyle = (el) => {
