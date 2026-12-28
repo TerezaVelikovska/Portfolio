@@ -89,6 +89,21 @@ async function checkOverview(browser, url) {
   });
   try {
     await page.goto(url);
+    const readIcons = () =>
+      page
+        .locator('link[rel="icon"]')
+        .evaluateAll((links) => links.map((el) => [el.sizes.value, el.href]));
+    const icons = await readIcons();
+    assert.deepEqual(icons.map(([size]) => size).sort(), ['16x16', '32x32']);
+    for (const [size, href] of icons) {
+      const actual = await page.evaluate(async (src) => {
+        const icon = new Image();
+        icon.src = src;
+        await icon.decode();
+        return icon.naturalWidth + 'x' + icon.naturalHeight;
+      }, href);
+      assert.equal(actual, size, href);
+    }
     const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     const cards = await page
       .locator('[data-project]')
@@ -105,6 +120,7 @@ async function checkOverview(browser, url) {
     await page.locator('noscript a').first().click();
     for (const [i, lang] of ['cs', 'en'].entries()) {
       assert.equal(page.url(), new URL(data.relatedLink[i], url).href);
+      assert.deepEqual(await readIcons(), icons);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       const articles = page.locator('main article');
       assert.deepEqual(await articles.evaluateAll((nodes) => nodes.map((n) => n.id)), ids);
@@ -129,7 +145,9 @@ async function checkOverview(browser, url) {
       assert.equal(await page.locator('.intro a').evaluate((a) => a.href), new URL('./', url).href);
       await page.locator('header a').click();
     }
-    console.log('Passed both static project summaries and structured metadata without JavaScript');
+    console.log(
+      'Passed favicons, both static project summaries and structured metadata without JavaScript'
+    );
   } finally {
     await page.close();
   }
