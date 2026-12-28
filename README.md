@@ -1,9 +1,9 @@
 # Portfolio Terezy Velikovské
 
-[Otevřít 3D pokoj na GitHub Pages](https://ventolinlover98.github.io/Portfolio/)
+[Otevřít 3D pokoj na GitHub Pages](https://terezavelikovska.github.io/Portfolio/)
 
-[Přehled projektů](https://ventolinlover98.github.io/Portfolio/projekty.html) ·
-[Projects in English](https://ventolinlover98.github.io/Portfolio/projects.html)
+[Přehled projektů](https://terezavelikovska.github.io/Portfolio/projekty.html) ·
+[Projects in English](https://terezavelikovska.github.io/Portfolio/projects.html)
 
 Statický web v HTML, CSS a JavaScriptu. Zdrojové soubory fungují přímo v prohlížeči.
 Pro místní náhled spusť v kořeni projektu `python3 -m http.server 4173` a otevři
