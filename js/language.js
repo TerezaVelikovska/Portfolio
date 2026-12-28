@@ -17,6 +17,7 @@ export function setupLanguage() {
     ['data-en-label', 'aria-label'],
     ['data-en-task', 'data-task'],
     ['data-en-href', 'href'],
+    ['data-en-content', 'content'],
   ]) {
     for (const node of document.querySelectorAll('[' + source + ']')) {
       const cs = attribute ? node.getAttribute(attribute) : node.textContent;

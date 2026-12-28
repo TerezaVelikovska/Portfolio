@@ -1,6 +1,6 @@
 // Run against the local server or the published Pages subdirectory. No test code ships.
 const assert = require('node:assert/strict');
-const { checkPaper, checkCredits } = require('./content.cjs');
+const { checkPaper, checkCredits, checkOverview } = require('./content.cjs');
 const checkIcons = require('./icons.cjs');
 const checkPlayer = require('./player.cjs');
 const { chromium } = require('playwright-core');
@@ -232,6 +232,7 @@ async function check(browser, width, height) {
 
   const res = await page.goto(url, { waitUntil: 'load', timeout: 30000 });
   assert.equal(res.status(), 200);
+  assert.equal(await page.locator('noscript a').count(), 0);
   assert.doesNotMatch(await res.text(), /data-icon="youtube"|aria-controls="video"/);
   assert(await page.locator('.screen').isHidden());
   assert(await monitor.isVisible());
@@ -547,6 +548,7 @@ async function run() {
     process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' }
   );
   try {
+    await checkOverview(browser, url);
     for (const [width, height] of sizes) await check(browser, width, height);
   } finally {
     await browser.close();

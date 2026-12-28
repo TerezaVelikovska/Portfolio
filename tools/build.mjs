@@ -61,8 +61,15 @@ const packed = optimizeGeometry(geometry);
 await writeFile(outdir + '/assets/room/room.bin', packed);
 console.log('Verified 3D geometry:', geometry.length, '→', packed.length, 'bytes');
 
-for (const file of ['cestovni-denicek/diary.css', 'pocitacova-grafika/art.css']) {
-  const path = 'assets/school/' + file;
+// The standalone project summaries must also work without a JS bundle.
+for (const file of ['projekty.html', 'projects.html']) {
+  await cp(file, outdir + '/' + file);
+}
+for (const path of [
+  'assets/school/cestovni-denicek/diary.css',
+  'assets/school/pocitacova-grafika/art.css',
+  'css/overview.css',
+]) {
   const css = await readFile(path, 'utf8');
   const { code } = await transform(css, { loader: 'css', minify: true, target });
   await writeFile(outdir + '/' + path, code);

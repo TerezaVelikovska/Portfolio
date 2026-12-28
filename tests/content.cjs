@@ -80,4 +80,48 @@ async function checkCredits(page, lang) {
       )
   );
 }
-module.exports = { checkPaper, checkCredits };
+
+// Check what a reader can reach without running the room or clicking the monitor.
+async function checkOverview(browser, url) {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 800 },
+  });
+  try {
+    await page.goto(url);
+    const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    const cards = await page
+      .locator('[data-project]')
+      .evaluateAll((nodes) => nodes.map((n) => n.dataset.project));
+    const ids = data.hasPart.map((item) => item.url.split('#')[1]);
+    assert.deepEqual([...ids].sort(), [...cards, 'portfolio'].sort());
+    assert.equal(data.author.name, await page.locator('meta[name=author]').getAttribute('content'));
+    for (const selector of ['head link[rel=alternate]', 'noscript a']) {
+      const links = await page
+        .locator(selector)
+        .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
+      assert.deepEqual(links, data.relatedLink);
+    }
+    await page.locator('noscript a').first().click();
+    for (const [i, lang] of ['cs', 'en'].entries()) {
+      assert.equal(page.url(), new URL(data.relatedLink[i], url).href);
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      const articles = page.locator('main article');
+      assert.deepEqual(await articles.evaluateAll((nodes) => nodes.map((n) => n.id)), ids);
+      if (lang === 'cs') {
+        assert.deepEqual(
+          await articles.locator('h2').allTextContents(),
+          data.hasPart.map((item) => item.name)
+        );
+      }
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.equal(await page.locator('.intro a').evaluate((a) => a.href), new URL('./', url).href);
+      await page.locator('header a').click();
+    }
+    console.log('Passed both static project summaries and structured metadata without JavaScript');
+  } finally {
+    await page.close();
+  }
+}
+
+module.exports = { checkPaper, checkCredits, checkOverview };

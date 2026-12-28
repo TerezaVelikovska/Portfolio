@@ -2,6 +2,9 @@
 
 [Otevřít 3D pokoj na GitHub Pages](https://ventolinlover98.github.io/Portfolio/)
 
+[Přehled projektů](https://ventolinlover98.github.io/Portfolio/projekty.html) ·
+[Projects in English](https://ventolinlover98.github.io/Portfolio/projects.html)
+
 Statický web v HTML, CSS a JavaScriptu. Zdrojové soubory fungují přímo v prohlížeči.
 Pro místní náhled spusť v kořeni projektu `python3 -m http.server 4173` a otevři
 [localhost:4173](http://localhost:4173/).
@@ -17,6 +20,14 @@ V `index.html` jsou překlady u původních textů v atributech `data-en` a
 `data-en-label`. Dynamické texty vybírá funkce `t` z `js/language.js`.
 Anglické stránky a animace manuálu jsou v `assets/graphics/classic-fitness/en/`.
 Obě verze Počítačové grafiky používají stejné české plakáty a etikety.
+
+## Textový přehled projektů
+
+`projekty.html` a `projects.html` jsou samostatné stránky bez JavaScriptu.
+Při přidání projektu aktualizuj obě jazykové verze, popis v `index.html`,
+seznam `hasPart` v JSON-LD a krátký přehled v `noscript`. Identifikátor
+článku odpovídá hodnotě `data-project` na kartě v galerii. Test v
+`tests/content.cjs` ověřuje i dostupnost obou přehledů po nasazení.
 
 ## Prohlídka pokoje
 

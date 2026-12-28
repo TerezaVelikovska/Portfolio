@@ -37,6 +37,8 @@ async function run() {
     // First launch in portrait, before any resize, must work even when the
     // browser's preferred language is English.
     assert.equal(await page.locator('html').getAttribute('lang'), 'cs');
+    const description = page.locator('meta[name="description"]');
+    assert.match(await description.getAttribute('content'), /Portfolio Terezy/);
     const csTitle = await checkPaper(page);
     assert(
       !requests.some((path) =>
@@ -47,6 +49,7 @@ async function run() {
       'Desktop media loaded in the room'
     );
     await page.locator('[data-language="en"]').tap();
+    assert.match(await description.getAttribute('content'), /interactive 3D portfolio/);
     assert((await checkPaper(page)) < csTitle, 'The English title should have shorter strokes');
     assert.equal(await page.locator('.paper .interaction-label').textContent(), 'about me');
     await page.evaluate(() => document.fonts.ready);
