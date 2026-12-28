@@ -185,7 +185,7 @@ function setupReader(gallery, follow, screenElement, crt) {
     'cestovni-denicek': {
       pages: ['Cestovní deníček', 'První spuštění', 'Seznamy na cestu', 'Ilustrace'],
       pagesEn: ['Travel Diary', 'Getting started', 'Travel checklists', 'Illustrations'],
-      stylesheet: './assets/school/cestovni-denicek/diary.css',
+      stylesheet: './assets/school/cestovni-denicek/diary.css?v=2',
       load: () => import('./travel-diary.js'),
     },
     'pocitacova-grafika': {
