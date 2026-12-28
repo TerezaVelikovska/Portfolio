@@ -173,6 +173,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
   }
 
   function paint() {
+    if (!width || !height) return;
     const zoom = smooth(progress);
     if (zoom === 1 && !inspecting) return;
     const camera = view(zoom);
@@ -192,10 +193,13 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
     bloom.style.transform = box;
     bloom.style.opacity = lit ? 1 - smooth((zoom - 0.5) * 2) : 0;
     const fit = inspecting ? 0 : smooth((zoom - 0.93) / 0.07);
-    // A tall phone screen would otherwise stretch to more than three times its width.
-    const portrait = Math.min(1, width / (1.25 * height));
-    surface.style.setProperty('--portrait', mix(portrait, 1, smooth((zoom - 0.55) / 0.4)));
-    surface.style.transform = camera.transform(width, height, fit);
+    // Let the same desktop reflow to the physical glass before projecting it.
+    // Narrowing the image itself would leave side bars on portrait phones.
+    const glassWidth = Math.max(width, (height * deltaX[0]) / -deltaY[2]);
+    const layout = inspecting ? 0 : smooth((zoom - 0.55) / 0.4);
+    const projectedWidth = mix(glassWidth, width, layout);
+    surface.style.setProperty('--glass-width', projectedWidth + 'px');
+    surface.style.transform = camera.transform(projectedWidth, height, fit);
   }
 
   function settle() {
@@ -317,7 +321,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
       !e.isPrimary ||
       body.dataset.view !== 'room' ||
       width >= 2 * rightExtent * height ||
-      e.target.closest('.monitor, .paper, a')
+      e.target.closest('.monitor, .paper, .language-switch, a')
     )
       return;
     drag = { id: e.pointerId, start: e.clientX, offset: panX, moved: false };
@@ -352,12 +356,21 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
   window.addEventListener('blur', reset);
   reduced.addEventListener('change', reset);
   function resize() {
-    if (width !== body.clientWidth) x = panX = 0;
-    width = body.clientWidth;
-    height = body.clientHeight;
+    const w = body.clientWidth,
+      h = body.clientHeight;
+    if (!w || !h || (width === w && height === h)) return;
+    if (width !== w) {
+      drag = null;
+      x = panX = 0;
+    }
+    width = w;
+    height = h;
     paint();
+    body.classList.add('placed');
   }
-  window.addEventListener('resize', resize);
+  // The initial mobile address bar can settle after window.resize. Observe the
+  // actual box shared by the canvas, projected desktop and touch targets.
+  new ResizeObserver(resize).observe(body);
   resize();
 
   // Only browsers without the real-time renderer need the second exposure.

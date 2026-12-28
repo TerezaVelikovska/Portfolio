@@ -1,3 +1,5 @@
+import { t } from './language.js';
+
 export function setupSound(screenElement) {
   const soundToggle = screenElement.querySelector('.sound-toggle');
   const muteKey = 'portfolio.clickMuted';
@@ -14,11 +16,12 @@ export function setupSound(screenElement) {
 
   function updateSound() {
     soundToggle.setAttribute('aria-pressed', String(!muted));
-    soundToggle.title = muted ? 'Zapnout zvuk' : 'Ztlumit zvuk';
+    soundToggle.title = muted ? t('Zapnout zvuk', 'Unmute') : t('Ztlumit zvuk', 'Mute');
     if (output) output.gain.value = muted ? 0 : 1;
   }
 
   updateSound();
+  window.addEventListener('portfolio-language', updateSound);
   soundToggle.addEventListener('click', () => {
     muted = !muted;
     updateSound();

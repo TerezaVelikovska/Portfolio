@@ -1,0 +1,46 @@
+/* The room and its object labels share Tereza's handwriting. */
+.language-switch {
+  position: absolute;
+  top: calc(var(--safe-top) + clamp(8px, 2.4vmin, 26px));
+  left: calc(var(--safe-left) + clamp(6px, 2.3vmin, 28px));
+  display: flex;
+  align-items: center;
+  font:
+    clamp(20px, 2.6vmin, 28px) / 1 'Tereza Hand',
+    cursive;
+  color: #fffdf6;
+  text-shadow: 0 1px 3px #100f1dc9;
+}
+body:not([data-view='room']) .language-switch {
+  display: none;
+}
+.language-switch button {
+  position: relative;
+  min-height: 46px;
+  min-width: 46px;
+  padding: 0 0.58em 0.14em;
+  background: none;
+  border: none;
+  cursor: var(--room-cursor);
+  text-shadow: inherit;
+  user-select: none;
+}
+.language-switch button[aria-pressed='false'] {
+  color: #fffdf6b8;
+}
+.language-switch button:is(:hover, :focus-visible) {
+  color: white;
+  outline-color: white;
+}
+.language-switch button + button::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.13em);
+  left: 0;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 1.32em;
+  border-radius: 2px;
+  background: #fffdf6;
+  box-shadow: 0 1px 3px #100f1d88;
+}

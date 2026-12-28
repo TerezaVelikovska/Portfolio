@@ -5,18 +5,19 @@ export function setupStartMenu(manager, stopDesktop) {
   const rows = [...menu.querySelectorAll('button')];
   const credits = document.getElementById('credits');
 
-  function show(open, index = 0) {
+  function show(open, index) {
     menu.hidden = !open;
     start.setAttribute('aria-expanded', String(open));
-    if (open) rows[index].focus({ preventScroll: true });
+    if (open && index !== undefined) rows[index].focus({ preventScroll: true });
   }
   function dismiss(e) {
     if (!menu.hidden && !menu.contains(e.target) && !start.contains(e.target)) show(false);
   }
-  start.addEventListener('click', () => show(menu.hidden));
+  start.addEventListener('click', (e) => show(menu.hidden, e.detail === 0 ? 0 : undefined));
   start.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();
+      e.stopPropagation();
       show(true, e.key === 'ArrowUp' ? rows.length - 1 : 0);
     }
   });
@@ -42,9 +43,24 @@ export function setupStartMenu(manager, stopDesktop) {
       rows[next].focus();
     }
   });
+  // A tap on an SVG-backed row must not depend on a second, emulated
+  // mouse click. Cancel that click only for a tap released on the same row.
+  menu.addEventListener(
+    'touchend',
+    (event) => {
+      if (!event.cancelable || event.touches.length || event.changedTouches.length !== 1) return;
+      const touch = event.changedTouches[0];
+      const row = event.target.closest('[data-command]');
+      if (!row || !row.contains(document.elementFromPoint(touch.clientX, touch.clientY))) return;
+      event.preventDefault();
+      row.click();
+    },
+    { passive: false }
+  );
+
   menu.addEventListener('click', (e) => {
-    const command = e.target.dataset.command;
-    if (!command) return;
+    const command = e.target.closest('[data-command]')?.dataset.command;
+    if (!command || menu.hidden) return;
     show(false);
     if (command === 'credits') {
       manager.open(credits);

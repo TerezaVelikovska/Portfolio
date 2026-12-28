@@ -320,3 +320,47 @@
     grid-area: auto / 2;
   }
 }
+
+/* Keep the small bezel and leave the area around each control tappable. */
+@media (max-width: 600px), (pointer: coarse) and (max-height: 540px) {
+  .window:not(.gallery, .player) .titlebar {
+    padding: 3px 4px 3px 8px;
+    min-height: 32px;
+    margin: 2px 2px 0;
+    gap: 10px;
+  }
+  .window:not(.gallery, .player) .titlebar h1 {
+    font-size: 20px;
+  }
+  .window:not(.gallery, .player) .titlebar button {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    --edge: 2px;
+  }
+  .window:not(.gallery, .player) .titlebar button::before {
+    position: absolute;
+    content: '';
+    inset: -6px;
+  }
+  #credits .window-body {
+    margin: 2px;
+    border-width: 1px;
+    height: min(69dvh, 580px);
+    padding: 10px;
+  }
+  #credits .catalog {
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+  #credits .catalog h2 {
+    font-size: 19px;
+  }
+  #credits .catalog a {
+    padding: 3px 6px;
+    font-size: 15px;
+  }
+  #credits li {
+    padding-inline: 3px;
+  }
+}

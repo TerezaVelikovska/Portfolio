@@ -6,6 +6,18 @@ Statický web v HTML, CSS a JavaScriptu. Zdrojové soubory fungují přímo v pr
 Pro místní náhled spusť v kořeni projektu `python3 -m http.server 4173` a otevři
 [localhost:4173](http://localhost:4173/).
 
+## Jazyk
+
+Každá návštěva začíná česky. V levém horním rohu pokoje vyber **CZ** nebo **ENG**.
+Přes Esc se můžeš vrátit do pokoje a změnit jazyk i s otevřeným projektem.
+Po návratu na plochu zůstaneš na stejné stránce. Deníček si při přepnutí jazyka
+ponechá vlastní položky a rozepsaný text.
+
+V `index.html` jsou překlady u původních textů v atributech `data-en` a
+`data-en-label`. Dynamické texty vybírá funkce `t` z `js/language.js`.
+Anglické stránky a animace manuálu jsou v `assets/graphics/classic-fitness/en/`.
+Obě verze Počítačové grafiky používají stejné české plakáty a etikety.
+
 ## Prohlídka pokoje
 
 Monitor a papír pulzují světle žlutě, dokud každý z nich poprvé neotevřeš.
@@ -92,7 +104,7 @@ a tlačítko Zpět vrátí přehled projektů.
 
 ### Cestovní deníček
 
-Ve Školních projektech otevři Cestovní deníček. Volbou **Vyzkoušet aplikaci**
+Ve Školních projektech otevři kartu **Android aplikace** s Cestovním deníčkem. Volbou **Vyzkoušet aplikaci**
 přejdeš z animované obálky rovnou ke kategoriím na třetí straně. Na druhé
 straně jsou statické náhledy úvodních obrazovek. Tlačítkem **Spustit od začátku**
 pod telefonem na třetí straně si projdeš celý úvod. Na čtvrté straně najdeš ilustrace.

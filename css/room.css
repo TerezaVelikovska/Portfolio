@@ -13,17 +13,25 @@ html {
   overflow: hidden;
 }
 body {
-  position: relative;
+  /* Keep the oversized camera surfaces out of the phone's scrollable area. */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  overflow: clip;
 }
 body[data-view='room'],
 .monitor {
   cursor: var(--room-cursor);
 }
 body[data-view='room'] {
-  touch-action: pan-y pinch-zoom;
+  touch-action: pinch-zoom;
 }
 body[data-view='moving'] {
   cursor: none;
+}
+/* Until the first projection, the invisible hit areas would overlap at (0,0). */
+body:not(.placed) :is(.props, .monitor, .paper, .bloom) {
+  display: none;
 }
 .room,
 .scene,
@@ -47,6 +55,9 @@ body[data-view='moving'] {
   position: absolute;
   left: 50%;
   top: 50%;
+  /* Match the initial camera focal length even before the script loads. */
+  width: calc(max(79dvh, 75vw, min(90.2vw, 155dvh)) / 0.7);
+  transform: translate(-50%, -50%);
   aspect-ratio: 1;
   transform-origin: center;
   max-width: none;
@@ -70,12 +81,20 @@ body[data-view='moving'] {
 
 /* These controls are projected onto the objects. Keep the room cursor and
    let a tap or click be the only visual cue. */
+.props {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+body[data-view='room'] .props > :not(.tonearm) {
+  pointer-events: auto;
+}
 body:not([data-view='room']) .props {
   display: none;
 }
 body[data-view='moving']:not(.rendering) .props {
   display: block;
-  pointer-events: none;
 }
 .props > * {
   position: absolute;
@@ -240,11 +259,12 @@ body:not(.rendering) .keys::before {
 .projection {
   isolation: isolate;
 }
-body:not(.ready) .projection {
+body:not(.ready) :is(.projection, .bloom) {
   display: none;
 }
 body:not([data-view='desktop']) .projection {
   pointer-events: none;
+  width: var(--glass-width, 100%);
   clip-path: var(--glass);
 }
 body[data-view='desktop'] .room,
@@ -253,14 +273,6 @@ body[data-view='desktop'] .bloom {
 }
 body[data-view='desktop'] .projection {
   transform: none !important;
-}
-body:not([data-view='desktop']) .projection .screen {
-  transform: scaleX(var(--portrait, 1));
-}
-@media (max-aspect-ratio: 5/4) {
-  body:not([data-view='desktop']) .projection {
-    background: radial-gradient(ellipse, #294263, #0d1424 84%);
-  }
 }
 body[data-view='room'] .projection .screen {
   filter: blur(clamp(1.8px, 0.28vw, 5px)) saturate(1.13) brightness(1.09);

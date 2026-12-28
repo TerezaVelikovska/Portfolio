@@ -138,6 +138,29 @@ async function checkReader(win, activate) {
   await checkDemo(reader.locator('.diary-pages > .trip-lists'), activate);
 }
 
+// Return through the room while a project is open. The language changes,
+// but the reader position and the visitor's own text should survive.
+async function checkLanguage(page, win, activate) {
+  const change = async (lang) => {
+    await page.keyboard.press('Escape');
+    await activate(page.locator('[data-language="' + lang + '"]'));
+    await activate(page.locator('.monitor'));
+    await win.locator('.reader-pages[lang="' + lang + '"]').waitFor();
+  };
+  const picker = win.locator('.page-picker select');
+  await picker.selectOption({ index: 2 });
+  const input = win.locator('.phone input[type="text"]');
+  await input.fill('Můj seznam');
+  await change('en');
+  assert.equal(await win.locator('.projects-back').textContent(), 'Back');
+  assert.equal(await picker.evaluate((el) => el.selectedIndex), 2);
+  assert.equal(await input.inputValue(), 'Můj seznam');
+  assert.match(await win.locator('[data-demo]').textContent(), /Try the app/);
+  await change('cs');
+  assert.equal(await input.inputValue(), 'Můj seznam');
+  assert.equal(await win.locator('.projects-back').textContent(), 'Zpět');
+}
+
 async function check(browser, width, height) {
   const touch = width < 600;
   const page = await browser.newPage({
@@ -166,6 +189,15 @@ async function check(browser, width, height) {
     const win = page.locator('#school');
     const card = win.locator('[data-project="cestovni-denicek"]');
     await card.waitFor();
+    assert.equal(await card.locator('span').textContent(), 'Android aplikace');
+    assert.equal(
+      await card.locator('small').textContent(),
+      'Design a kódování · Figma a Android Studio'
+    );
+    assert.equal(
+      await win.locator('[data-project="pocitacova-grafika"] small').textContent(),
+      'Plakáty a etikety · Adobe Photoshop a Adobe Illustrator'
+    );
     assert(!assets.some((path) => /\/splash\.(mp4|svg)$/.test(path)), 'Animation requested on the grid');
     if (touch) await card.tap();
     else await card.press('Enter');
@@ -180,6 +212,7 @@ async function check(browser, width, height) {
     await checkArt(page, win, activate);
     await activate(card);
     await win.locator('.diary-pages').waitFor();
+    if (width !== 320) await checkLanguage(page, win, activate);
     await activate(win.locator('.close'));
     await win.waitFor({ state: 'hidden' });
     await page.locator('.screen > .crt').waitFor();

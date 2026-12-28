@@ -386,3 +386,94 @@ body[data-view='desktop'] .gallery .reader {
   width: 19px;
   right: 10px;
 }
+
+/* Compact chrome for phones. The document still has the full touch scroller. */
+@media (max-width: 600px), (pointer: coarse) and (max-height: 540px) {
+  .gallery {
+    --bar-size: 28px;
+    --edge-size: 1px;
+    --inset: 2px;
+  }
+  .gallery .titlebar {
+    padding: 0 3px 0 6px;
+  }
+  .gallery .close {
+    --edge: 2px;
+  }
+  .gallery .close::before {
+    width: 36px;
+    height: 32px;
+  }
+  .gallery-sheet {
+    border-width: 1px;
+  }
+  .reader-tools {
+    font-size: 16px;
+    padding-block: 3px;
+  }
+  .reader-tools button,
+  .page-picker {
+    height: 32px;
+    min-height: 0;
+  }
+  .reader-tools button {
+    min-width: 36px;
+  }
+  .reader-tools .projects-back {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  .reader-tools .projects-back::before {
+    width: 16px;
+    height: 11px;
+  }
+  .page-picker {
+    min-width: 64px;
+    border-width: 1px;
+  }
+  .page-prev::before,
+  .page-next::before {
+    border-block-width: 6px;
+    border-left-width: 9px;
+  }
+  .gallery-rail {
+    width: 17px;
+  }
+  .gallery-rail button {
+    position: relative;
+    height: 23px;
+    aspect-ratio: auto;
+  }
+  .gallery-rail button::before,
+  .scroll-track::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 -7px;
+  }
+  .gallery-rail button::before {
+    z-index: 1;
+  }
+  .gallery .reader {
+    --gap: 4px;
+  }
+  .gallery .reader::-webkit-scrollbar {
+    height: 7px;
+  }
+  .project-grid {
+    gap: 12px;
+    padding: 12px;
+  }
+  .gallery .project {
+    --edge: 2px;
+    padding: 4px;
+  }
+  .project span,
+  .project small {
+    padding-inline: 4px 25px;
+  }
+  .project::after {
+    right: 9px;
+    width: 16px;
+    height: 12px;
+  }
+}

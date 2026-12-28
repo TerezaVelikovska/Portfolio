@@ -1,3 +1,5 @@
+import { english, t } from './language.js';
+
 export function setupGalleries(screenElement) {
   // The actual scrollTop is the single source of truth for both the grid and the reader.
   function installScrollbar(win) {
@@ -141,6 +143,7 @@ export function setupGalleries(screenElement) {
   const school = document.getElementById('school');
   const controls = graphics.querySelector('.reader-tools').cloneNode(true);
   controls.setAttribute('aria-label', 'Ovládání projektu');
+  controls.dataset.enLabel = 'Project controls';
   school.querySelector('.gallery-sheet').before(controls);
   for (const gallery of [graphics, school]) {
     setupReader(gallery, installScrollbar(gallery), screenElement, crt);
@@ -181,11 +184,19 @@ function setupReader(gallery, follow, screenElement, crt) {
   const projects = {
     'cestovni-denicek': {
       pages: ['Cestovní deníček', 'První spuštění', 'Seznamy na cestu', 'Ilustrace'],
+      pagesEn: ['Travel Diary', 'Getting started', 'Travel checklists', 'Illustrations'],
       stylesheet: './assets/school/cestovni-denicek/diary.css',
       load: () => import('./travel-diary.js'),
     },
     'pocitacova-grafika': {
       pages: ['Plakáty', 'Svět skrz objektiv', 'Budoucnost robotiky', 'Etikety Aqualora', 'Aqualora'],
+      pagesEn: [
+        'Posters',
+        'The World Through a Lens',
+        'The Future of Robotics',
+        'Aqualora labels',
+        'Aqualora',
+      ],
       stylesheet: './assets/school/pocitacova-grafika/art.css',
       load: () => import('./school-art.js'),
     },
@@ -210,17 +221,42 @@ function setupReader(gallery, follow, screenElement, crt) {
         'Animace – písmena a koruna',
         'Tiráž',
       ],
+      pagesEn: [
+        'Cover',
+        'Main logo',
+        'Logo anatomy',
+        'Logo variations',
+        'Clear space',
+        'Color variations',
+        'Incorrect use',
+        'Color palette',
+        'Teko',
+        'Barlow',
+        'Gym pass',
+        'Gym pass mockup',
+        'Instagram',
+        'T-shirt and bottle',
+        'Logo spin',
+        'Letters and crown',
+        'Colophon',
+      ],
       photos: [1, 12, 13, 14],
       videos: [15, 16],
     },
   };
 
   let opener, pages, zoom, current, previousScroll, jumpTop, interactive, pending;
-  gallery.addEventListener('windowopen', () => {
+  let projectModule, position;
+  function covers() {
     for (const image of grid.querySelectorAll('img[data-src]')) {
-      image.src = image.dataset.src;
-      delete image.dataset.src;
+      const url = english && image.dataset.enSrc ? image.dataset.enSrc : image.dataset.src;
+      if (image.getAttribute('src') !== url) image.src = url;
     }
+  }
+  gallery.addEventListener('windowopen', covers);
+  window.addEventListener('portfolio-language', () => {
+    if (!gallery.hidden) covers();
+    for (const caption of grid.querySelectorAll('small[data-original]')) delete caption.dataset.original;
   });
   const visibleVideos = new Set();
 
@@ -240,7 +276,7 @@ function setupReader(gallery, follow, screenElement, crt) {
     button.classList.toggle('paused', paused);
     button.setAttribute(
       'aria-label',
-      (paused ? 'Přehrát' : 'Pozastavit') + ' – ' + button.dataset.title
+      (paused ? t('Přehrát', 'Play') : t('Pozastavit', 'Pause')) + ' – ' + button.dataset.title
     );
   }
 
@@ -279,8 +315,36 @@ function setupReader(gallery, follow, screenElement, crt) {
     else for (const page of pages.children) pageObserver.observe(page);
   }
 
-  window.addEventListener('desktop-leave', suspendReader);
-  window.addEventListener('desktop-enter', observePages);
+  // While projected in the room the reader reflows to the monitor's aspect
+  // ratio. Restore the selected page before resuming the desktop.
+  window.addEventListener('desktop-leave', () => {
+    if (pages) {
+      position = {
+        page: current,
+        top: reader.scrollTop,
+        left: reader.scrollLeft,
+        width: reader.clientWidth,
+        height: reader.clientHeight,
+      };
+    }
+    suspendReader();
+  });
+  window.addEventListener('desktop-enter', () => {
+    if (!pages) return;
+    if (position) {
+      const sameLanguage = pages.lang === document.documentElement.lang;
+      current = position.page;
+      if (!sameLanguage) renderProject();
+      else if (position.width === reader.clientWidth && position.height === reader.clientHeight) {
+        select(current);
+        reader.scrollTop = position.top;
+        reader.scrollLeft = position.left;
+        jumpTop = reader.scrollTop;
+      } else resize(zoom);
+      position = null;
+    }
+    observePages();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) suspendReader();
     else observePages();
@@ -400,7 +464,11 @@ function setupReader(gallery, follow, screenElement, crt) {
       try {
         [module] = await Promise.all([project.load(), loadStyles(project)]);
       } catch {
-        if (request === pending) caption.textContent = 'Načtení se nezdařilo. Zkus to znovu.';
+        if (request === pending)
+          caption.textContent = t(
+            'Načtení se nezdařilo. Zkus to znovu.',
+            'Could not load this project. Try again.'
+          );
         return;
       } finally {
         if (pending === request) {
@@ -412,33 +480,40 @@ function setupReader(gallery, follow, screenElement, crt) {
     }
     previousScroll = grid.parentElement.scrollTop;
     opener = card;
-    reader.setAttribute('aria-label', card.innerText.trim());
+    projectModule = module;
     grid.hidden = true;
     tools.hidden = reader.hidden = false;
     // Share the window's stacking context so the pages can sit above the glass.
     gallery.append(crt);
-    pages = document.createElement('div');
-    pages.className = 'reader-pages';
-    reader.append(pages);
-    project.pages.forEach((title, i) => picker.add(new Option(i + 1 + '. ' + title)));
-    if (module) {
-      interactive = module.mount(pages, reader, jump);
-    } else {
-      const path = './assets/graphics/' + card.dataset.project + '/';
-      project.pages.forEach((title, i) => addPage(path, i + 1, title, project));
-    }
-    current = 0;
-    resize(0);
-    follow(reader);
+    current = zoom = 0;
+    renderProject();
     observePages();
     reader.focus({ preventScroll: true });
   });
 
-  function closeProject() {
-    pending = null;
-    grid.querySelector('[aria-busy]')?.removeAttribute('aria-busy');
-    if (!pages) return;
-    screenElement.append(crt);
+  function renderProject() {
+    const state = interactive?.state;
+    if (pages) clearPages();
+    const id = opener.dataset.project;
+    const project = projects[id];
+    const titles = t(project.pages, project.pagesEn);
+    reader.setAttribute('aria-label', opener.querySelector('span').textContent);
+    pages = document.createElement('div');
+    pages.className = 'reader-pages';
+    pages.lang = document.documentElement.lang;
+    reader.append(pages);
+    titles.forEach((title, i) => picker.add(new Option(i + 1 + '. ' + title)));
+    if (projectModule) {
+      interactive = projectModule.mount(pages, reader, jump, state);
+    } else {
+      const path = './assets/graphics/' + id + t('/', '/en/');
+      titles.forEach((title, i) => addPage(path, i + 1, title, project));
+    }
+    resize(zoom);
+    follow(reader);
+  }
+
+  function clearPages() {
     suspendReader();
     interactive?.destroy();
     interactive = null;
@@ -449,6 +524,15 @@ function setupReader(gallery, follow, screenElement, crt) {
     reader.replaceChildren();
     picker.replaceChildren();
     pages = null;
+  }
+
+  function closeProject() {
+    pending = null;
+    grid.querySelector('[aria-busy]')?.removeAttribute('aria-busy');
+    if (!pages) return;
+    screenElement.append(crt);
+    clearPages();
+    projectModule = position = null;
     tools.hidden = reader.hidden = true;
     grid.hidden = false;
     if (!gallery.hidden) {

@@ -230,3 +230,36 @@
     margin-bottom: 3px;
   }
 }
+
+@media (max-width: 600px), (pointer: coarse) and (max-height: 540px) {
+  .player .titlebar {
+    min-height: 32px;
+    margin: 2px 2px 0;
+  }
+  .player .titlebar button {
+    width: 35px;
+    height: 32px;
+  }
+  .player .titlebar button svg {
+    width: 24px;
+  }
+  .player video {
+    width: calc(100% - 8px);
+    margin-top: 4px;
+    flex-basis: 44cqw;
+  }
+  .timeline {
+    width: 94%;
+    height: 35px;
+  }
+  .player input {
+    --thumb-height: 25px;
+    --thumb-width: 17px;
+  }
+  .player input.volume {
+    height: 32px;
+  }
+  .transport {
+    margin-bottom: 3px;
+  }
+}

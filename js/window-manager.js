@@ -1,3 +1,5 @@
+import { t } from './language.js';
+
 // One manager per desktop. Each window owns its last position, including while hidden.
 export class WindowManager {
   #desktop;
@@ -18,6 +20,9 @@ export class WindowManager {
     this.#sizes.observe(desktop);
     for (const el of desktop.querySelectorAll('.window:not([hidden])')) this.open(el);
 
+    window.addEventListener('portfolio-language', () => {
+      for (const { el, task } of this.#windows.values()) task.textContent = el.dataset.task;
+    });
     window.addEventListener('blur', () => this.#stopDrag());
     window.addEventListener('desktop-leave', () => this.#stopDrag());
   }
@@ -135,7 +140,10 @@ export class WindowManager {
     if (!button || win.motion) return;
     win.maximized = !win.maximized;
     win.el.toggleAttribute('data-maximized', win.maximized);
-    button.setAttribute('aria-label', win.maximized ? 'Obnovit velikost' : 'Maximalizovat');
+    button.setAttribute(
+      'aria-label',
+      win.maximized ? t('Obnovit velikost', 'Restore') : t('Maximalizovat', 'Maximize')
+    );
     if (!win.el.hidden) this.#layout(win);
   }
 
@@ -240,7 +248,10 @@ export class WindowManager {
     win.maxX = Math.max(0, Math.floor(parseFloat(desk.width) - parseFloat(box.width)));
     win.maxY = Math.max(0, Math.floor(parseFloat(desk.height) - parseFloat(box.height)));
     const pos = win.position;
-    this.#place(win, pos?.x ?? win.maxX / 2, pos?.y ?? win.maxY / 2, !!pos);
+    // The preview in the room has a different aspect ratio. Only save changes
+    // to the user's position while the actual desktop is interactive.
+    const save = !!pos && document.body.dataset.view === 'desktop';
+    this.#place(win, pos?.x ?? win.maxX / 2, pos?.y ?? win.maxY / 2, save);
   }
 
   #place(win, x, y, remember = true) {

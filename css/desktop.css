@@ -195,10 +195,21 @@ button:focus-visible,
 
 @media (pointer: coarse), (max-width: 600px) {
   :root {
-    --bar-height: 53px;
+    --bar-height: 44px;
   }
   .start-mark {
-    width: 84px;
+    position: relative;
+    width: 79px;
+  }
+  .start-mark::after {
+    content: '';
+    position: absolute;
+    inset: -6px -4px;
+  }
+  .tasks button {
+    font-size: 14px;
+    min-width: min(94px, 100%);
+    padding-inline: 5px;
   }
 }
 
@@ -220,8 +231,9 @@ button:focus-visible,
 #start-menu {
   position: absolute;
   left: calc(6px + var(--safe-left));
-  bottom: calc(100% + 1px);
-  width: min(clamp(262px, 22vw, 345px), 95vw, 143dvh);
+  bottom: calc(var(--bar-height) + var(--safe-bottom) - 2px);
+  z-index: 501;
+  width: min(clamp(262px, 22vw, 345px), 100% - var(--safe-left) - var(--safe-right) - 12px, 143dvh);
   aspect-ratio: 379 / 193;
   background: url('../assets/nabidka.svg') center / 100% 100% no-repeat;
   box-shadow:
@@ -233,10 +245,18 @@ button:focus-visible,
   grid-template-rows: 33.6% 32.2% 34.2%;
 }
 #start-menu button {
+  display: block;
+  width: 100%;
+  height: 100%;
   border: 0;
   background: none;
 }
-#start-menu button:is(:hover, :focus-visible) {
+@media (hover: hover) {
+  #start-menu button:hover {
+    background: #347ac34a;
+  }
+}
+#start-menu button:focus-visible {
   background: #347ac34a;
 }
 #start-menu button:active {

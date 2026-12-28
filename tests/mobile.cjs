@@ -13,6 +13,7 @@ async function run() {
     const page = await browser.newPage({
       viewport: { width: 360, height: 800 },
       hasTouch: true,
+      locale: 'en-US',
       isMobile: engine !== 'firefox',
       reducedMotion: 'reduce',
     });
@@ -32,8 +33,49 @@ async function run() {
       'Project requested in the room'
     );
 
-    await page.locator('.monitor').tap();
-    await page.waitForSelector('body[data-view="desktop"] .screen:not([inert])');
+    // First launch in portrait, before any resize, must work even when the
+    // browser's preferred language is English.
+    assert.equal(await page.locator('html').getAttribute('lang'), 'cs');
+    await page.locator('[data-language="en"]').tap();
+    assert.equal(await page.locator('.paper .interaction-label').textContent(), 'about me');
+    const enter = async () => {
+      await page.locator('.monitor').tap();
+      await page.waitForSelector('body[data-view="desktop"] .screen:not([inert])');
+    };
+    const command = async (item) => {
+      await page.locator('.start-mark').tap();
+      await page.locator('[data-command="' + item + '"]').tap();
+    };
+    await enter();
+    await command('credits');
+    await page.locator('#credits').waitFor();
+    assert.equal(await page.locator('#credits li b').first().textContent(), 'Room');
+    await command('restart');
+    await page.waitForSelector('body.ready:not([data-switching]) .screen:not([inert])');
+    assert(await page.locator('#credits').isHidden());
+    await page.locator('.leave').tap();
+    await page.waitForSelector('body[data-view="room"] .monitor');
+    const glass = await page.locator('.monitor').boundingBox();
+    const desktop = await page.locator('.screen').boundingBox();
+    assert(Math.abs(desktop.width - glass.width) < 1, 'Desktop should fill the monitor after Esc');
+    await enter();
+    await page.locator('.shortcut[aria-controls="school"]').tap();
+    const school = page.locator('#school');
+    assert.deepEqual(await school.locator('.project span').allTextContents(), [
+      'Android app',
+      'Computer graphics',
+    ]);
+    await school.locator('[data-project="pocitacova-grafika"]').tap();
+    await school.locator('.art-pages').waitFor();
+    assert.equal(await school.locator('.photo h2').textContent(), 'The World Through a Lens');
+    await school.locator('.close').tap();
+    await command('off');
+    await page.waitForSelector('body[data-view="room"]:not(.ready) .monitor');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    await page.reload();
+    await page.waitForSelector('body.placed');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'cs');
+    await enter();
     await page.locator('.shortcut[aria-controls="graphics"]').tap();
     const card = page.locator('[data-project="classic-fitness"]');
     await card.locator('img').evaluate((image) => image.decode());
