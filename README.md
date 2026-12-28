@@ -41,8 +41,8 @@ pokoj jedním voláním, jen při změně pohledu nebo světla. V souboru `light
 je v RGB osvětlení místnosti a v alfa kanálu příspěvek zapnuté obrazovky.
 `lamp.webp` obsahuje předpočítané stíny lampy pro otevřené a zavřené víko
 gramofonu. Drobnější předměty používají světlo uložené přímo ve vrcholech.
-Taška, lezečky bez nápisu, potisk první desky a barvy skříně počítače, kabelu
-a židle sdílejí texturu `gear.webp` o rozměrech 256 × 288 px.
+Taška, lezečky bez nápisu, potisk první desky a barvy skříně počítače a kabelu
+sdílejí texturu `gear.webp` o rozměrech 256 × 288 px.
 Figurky Killjoy a Cole ZX, tři svazky mangy na polici, osm karet Pokémon na zdi
 a plechovka Bloxy Cola vedle sluchátek využívají volné místo v textuře `surfaces.webp`.
 Stejnou texturu používá pět polaroidů nad gramofonem (každý 44 × 44 pixelů)
@@ -262,6 +262,6 @@ node tools/room-geometry.mjs pack raw.bin assets/room/room.bin
 [Autoři, zdroje a popis úprav](assets/room/credits.txt) jsou dostupní i na ploše přes
 **Start → Credits**. Použité modely ze Sketchfabu mají licenci
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Černý stůl vychází z rozměrů UTESPELARE. Bedýnka s deskami i herní židle jsou vlastní
-nízkopolygonové modely. Sken od Ellipsoid a židle od Vlada jsou uvedené jako reference.
+Černý stůl vychází z rozměrů UTESPELARE. Bedýnka s deskami je vlastní
+nízkopolygonový model podle skenu od Ellipsoid.
 Černobílá ilustrace na první desce vychází z dodaného snímku obalu alba.

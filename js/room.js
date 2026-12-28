@@ -380,7 +380,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
     if (!lampPoster) {
       lampPoster = new Image();
       lampPoster.alt = '';
-      lampPoster.src = './assets/room/desk-lit.webp?v=puppy-1';
+      lampPoster.src = './assets/room/desk-lit.webp?v=room-2';
       poster.append(lampPoster);
     }
     paint();

@@ -514,6 +514,12 @@ body:not([data-view='room']) .credits {
     0 0 6px #211421,
     0 1px 3px #211421;
 }
+.paper:lang(en) .interaction-label {
+  width: min-content;
+  white-space: normal;
+  text-align: center;
+  font-size: 44px;
+}
 body:not([data-view='room']) .paper {
   display: none;
 }

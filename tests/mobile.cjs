@@ -38,6 +38,15 @@ async function run() {
     assert.equal(await page.locator('html').getAttribute('lang'), 'cs');
     await page.locator('[data-language="en"]').tap();
     assert.equal(await page.locator('.paper .interaction-label').textContent(), 'about me');
+    await page.evaluate(() => document.fonts.ready);
+    assert(
+      await page.locator('.paper .interaction-label').evaluate((label) => {
+        const sheet = label.parentElement;
+        const scaleY = Number(getComputedStyle(label).scale.split(' ')[1] || 1);
+        return label.offsetWidth < sheet.clientWidth && label.offsetHeight * scaleY < sheet.clientHeight;
+      }),
+      'English label should fit on the paper'
+    );
     const enter = async () => {
       await page.locator('.monitor').tap();
       await page.waitForSelector('body[data-view="desktop"] .screen:not([inert])');

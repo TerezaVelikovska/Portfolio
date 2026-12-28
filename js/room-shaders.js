@@ -104,7 +104,7 @@ export const fragment = `#version 300 es
       if (material == 63) albedo = vec3(.244,.22,.228);
       // Slots 64–107 are moving keys. The two shoes share one painted tile.
       // The upper 192 rows hold the bag and shoes. The last 96 hold
-      // the record sleeve and the swatches for the tower, cord and chair.
+      // the record sleeve and the swatches for the tower and cord.
       if (material == 108 || material == 109) {
         albedo = texture(gear,vec2(tex.x,(1.-tex.y)*192./288.)).rgb;
       }

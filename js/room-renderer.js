@@ -3,7 +3,7 @@ import { keyAt } from './room-props.js';
 import { vertex, fragment } from './room-shaders.js';
 
 async function loadGeometry() {
-  const response = await fetch('./assets/room/room.bin?v=geometry-1');
+  const response = await fetch('./assets/room/room.bin?v=room-2');
   if (!response.ok) throw new Error('Missing room geometry');
   const raw = response.body.pipeThrough(new DecompressionStream('gzip'));
   return decodeRoomGeometry(await new Response(raw).arrayBuffer());
@@ -58,7 +58,7 @@ export async function createRoomRenderer(canvas) {
   const [geometry, surfaces, light, lampMap, gear, program] = await Promise.all([
     loadGeometry(),
     image('./assets/room/surfaces.webp?v=puppy-1'),
-    image('./assets/room/light.webp?v=studio-1'),
+    image('./assets/room/light.webp?v=room-2'),
     image('./assets/room/lamp.webp?v=shelf-1'),
     image('./assets/room/gear.webp?v=studio-1'),
     linkProgram(gl),
