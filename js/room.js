@@ -21,8 +21,8 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
   const glass = [-0.1729, 0.3885, 1.1263]; // upper left of the inner bezel
   const middle = [0.0008, 0.3885, 1.0129];
   // Reach the outer Polaroids and wall hooks even on tall phone displays.
-  const leftExtent = 0.35,
-    rightExtent = 0.43;
+  const leftExtent = 0.33,
+    rightExtent = 0.455;
   const paperCentre = [-0.123, 0.04, 0.7525];
   const paperAngle = 0.136;
   // Portrait sheet in metres, shared by the camera, hit area and still view.
@@ -51,8 +51,8 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
     // A small horizontal drag on a narrow phone can reveal either end of the desk.
     const overflow = Math.max(0, (x > 0 ? rightExtent : leftExtent) * height - 0.5 * width);
     const slide = x * overflow * (1 - zoom);
-    const start = [0.604 + x * 0.075 * shift, -1.91, 1.62 - y * 0.035 * shift];
-    const aim = [0.086 + x * 0.057 * shift, 0.396, 0.93 - y * 0.039 * shift];
+    const start = [0.53 + x * 0.075 * shift, -1.945, 1.56 - y * 0.035 * shift];
+    const aim = [0.012 + x * 0.057 * shift, 0.361, 0.87 - y * 0.039 * shift];
     const direction = aim.map((a, i) => a - start[i]);
     const distance = Math.hypot(...direction);
     const dir = direction.map((n) => n / distance);
@@ -99,8 +99,10 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
       // The fallback is a still render made from this starting camera.
       const centre = project(focus);
       const scale = Math.pow(inspecting ? 1.65 : distance / end, zoom);
+      // On ultrawide screens, leave space above the books when cropping the square still.
+      const headroom = clamp(0.302 * f - 0.48 * height, 0, 0.05 * height);
       const tx = -slide - x * width * 0.032 * (1 - zoom),
-        ty = -y * height * 0.032 * (1 - zoom);
+        ty = (headroom - y * height * 0.032) * (1 - zoom);
       const ox = tx + (width / 2 - centre[0] / centre[2]) * scale * zoom;
       const oy = ty + (height / 2 - centre[1] / centre[2]) * scale * zoom;
       offsetX = ox;
@@ -380,7 +382,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
     if (!lampPoster) {
       lampPoster = new Image();
       lampPoster.alt = '';
-      lampPoster.src = './assets/room/desk-lit.webp?v=room-2';
+      lampPoster.src = './assets/room/desk-lit.webp?v=room-3';
       poster.append(lampPoster);
     }
     paint();
