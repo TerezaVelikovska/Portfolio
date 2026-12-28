@@ -47,6 +47,33 @@ async function run() {
       }),
       'English label should fit on the paper'
     );
+    await page.locator('.paper').tap();
+    const letter = page.locator('#letter');
+    await letter.waitFor();
+    assert.equal(await letter.locator('h1').textContent(), 'Hi, I’m Tereza!');
+    assert.match(await letter.locator('p').last().textContent(), /what I’ve been working on/);
+    for (const [width, height] of [
+      [360, 800],
+      [800, 360],
+      [360, 800],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForFunction(
+        (w) => {
+          const sheet = document.querySelector('#letter');
+          return (
+            innerWidth === w &&
+            sheet.scrollWidth === sheet.clientWidth &&
+            sheet.scrollHeight <= sheet.clientHeight + 1 &&
+            sheet.getBoundingClientRect().bottom <= innerHeight
+          );
+        },
+        width,
+        { timeout: 5000 }
+      );
+    }
+    await letter.tap();
+    await page.waitForSelector('body[data-view="room"] .monitor');
     const enter = async () => {
       await page.locator('.monitor').tap();
       await page.waitForSelector('body[data-view="desktop"] .screen:not([inert])');

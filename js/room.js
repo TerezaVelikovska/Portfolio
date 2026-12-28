@@ -11,6 +11,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
   let lampPoster;
   const paper = document.querySelector('.paper');
   const note = document.querySelector('#about');
+  const letter = document.querySelector('#letter');
   const enter = document.querySelector('.monitor');
   const exit = document.querySelector('.leave');
   const surface = document.querySelector('.projection');
@@ -36,7 +37,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
   const down = [paperHeight * Math.sin(paperAngle), -paperHeight * Math.cos(paperAngle), 0];
   const corner = paperCentre.map((v, i) => v - (across[i] + down[i]) / 2);
   let inspecting = false;
-  let width, height, render, lastTime, frame, lastFocus;
+  let width, height, paperFit, render, lastTime, frame, lastFocus;
   let panX = 0,
     panY = 0,
     x = 0,
@@ -68,7 +69,6 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
       right[0] * forward[1] - right[1] * forward[0],
     ];
     const focus = inspecting ? paperCentre : middle;
-    const paperFit = Math.min((0.88 * width) / paperWidth, (0.84 * height) / paperHeight);
     const end = inspecting
       ? focal / paperFit
       : Math.min((focal * 0.3474) / width, (focal * 0.2268) / height) * 0.935;
@@ -207,7 +207,8 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
   function settle() {
     if (target && inspecting) {
       body.dataset.view = 'paper';
-      if (keyboard) note.focus({ preventScroll: true });
+      letter.scrollTop = 0;
+      if (keyboard) note.querySelector('button').focus({ preventScroll: true });
     } else if (target) {
       body.dataset.view = 'desktop';
       surface.inert = false;
@@ -367,6 +368,14 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
     }
     width = w;
     height = h;
+    // On short landscape displays, frame the writing instead of shrinking the whole sheet.
+    const closeUp = height < 510 && width > height;
+    const availableWidth = Math.min(0.94 * width, Math.max(312, 0.88 * width));
+    paperFit = closeUp
+      ? Math.min(0.83 * width, 1.46 * height) / paperWidth
+      : Math.min(availableWidth / paperWidth, (0.84 * height) / paperHeight);
+    note.style.setProperty('--sheet-width', paperFit * paperWidth + 'px');
+    note.style.setProperty('--sheet-height', Math.min(height, paperFit * paperHeight) + 'px');
     paint();
     body.classList.add('placed');
   }

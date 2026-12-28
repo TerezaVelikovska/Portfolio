@@ -28,7 +28,8 @@ a klikni, klepni na něj prstem nebo ho vyber tabulátorem a stiskni Enter.
 Přes Esc nebo tlačítko vpravo nahoře se vrátíš ke stolu. Monitor zůstane svítit
 a dál ukazuje stejnou plochu včetně otevřených oken. Stav se resetuje po načtení stránky.
 
-Kliknutím na papír **O mně** přiblížíš prázdný list. Dalším kliknutím nebo přes Esc se vrátíš ke stolu. Na úzkém mobilním displeji
+Kliknutím na papír **O mně** si přečteš krátké představení v jazyce vybraném v pokoji.
+Dalším kliknutím nebo přes Esc se vrátíš ke stolu. Na úzkém mobilním displeji
 lze tažením po volném místě prohlédnout i obě strany stolu.
 
 Černým vypínačem na podstavci krémové lampy vpravo za fotkami rozsvítíš nebo zhasneš.

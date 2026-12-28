@@ -315,10 +315,16 @@ async function check(browser, width, height) {
     }
     await action(paper);
     await page.waitForSelector('[data-view="paper"] #about', { timeout: 15000 });
-    assert.equal(await page.locator('#about').textContent(), '');
+    const letter = page.locator('#letter');
+    assert.equal(await letter.locator('h1').textContent(), 'Ahoj, já jsem Tereza!');
+    const paragraphs = await letter.locator('p').allTextContents();
+    assert.equal(paragraphs.length, 3);
+    assert.match(paragraphs[1], /podle své představy\./);
+    assert.match(paragraphs[2], /co všechno tvořím\./);
     if (touch) await action(page.locator('#about'));
     else await page.keyboard.press('Escape');
     await page.waitForSelector('[data-view="room"] .monitor', { timeout: 15000 });
+    assert(await letter.isHidden());
   }
   assert.deepEqual(await hints(), [true, !paperFirst]);
   assert.match(await monitor.evaluate((el) => getComputedStyle(el).cursor), /dot\.svg/);

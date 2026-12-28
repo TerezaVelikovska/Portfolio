@@ -316,7 +316,15 @@
     <button class="paper" type="button" aria-label="O mně" data-en-label="About me" aria-controls="about">
       <span class="interaction-label" data-en="about me">o mně</span>
     </button>
-    <button type="button" id="about" aria-label="Zpět ke stolu" data-en-label="Back to the desk" aria-keyshortcuts="Escape"></button>
+    <div id="about">
+      <button type="button" aria-label="Zpět ke stolu" data-en-label="Back to the desk" aria-keyshortcuts="Escape" aria-describedby="letter"></button>
+      <article id="letter" aria-labelledby="letter-title" tabindex="0">
+        <h1 id="letter-title" data-en="Hi, I’m Tereza!">Ahoj, já jsem Tereza!</h1>
+        <p data-en="I studied information technology with a focus on education, and now I’m studying media. I love combining creativity and technology, whether I’m creating graphics, working on marketing projects, making videos, designing apps, or experimenting with AI.">Vystudovala jsem informační technologie se zaměřením na vzdělávání a&nbsp;momentálně studuju média. Baví mě propojovat kreativitu s&nbsp;technologiemi, ať už jde o&nbsp;grafiku, marketing, tvorbu videí, návrhy aplikací nebo experimentování s&nbsp;AI.</p>
+        <p data-en="I like to learn new things by trying them out right away. That’s exactly how this portfolio came to life. With the help of AI, I coded it just the way I’d imagined it.">Ráda se učím nové věci tím, že si je rovnou vyzkouším. A&nbsp;přesně tak vzniklo i&nbsp;tohle portfolio, které jsem si s&nbsp;pomocí AI naprogramovala podle své představy.</p>
+        <p data-en="So feel free to look around and see what I’ve been working on.">Tak se tu klidně porozhlédni a&nbsp;mrkni, co všechno tvořím.</p>
+      </article>
+    </div>
     <div class="bloom" aria-hidden="true"></div>
     <a class="credits" href="./assets/room/credits.txt?v=room-2" data-en-href="./assets/room/credits-en.txt?v=room-2" target="_blank" rel="noopener" data-en="3D artists">Autoři 3D modelů</a>
   </body>

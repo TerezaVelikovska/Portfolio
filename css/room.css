@@ -544,15 +544,55 @@ body[data-view='room'] .paper:is(:hover, :focus-visible, :active) .interaction-l
   display: none;
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: none;
-  background: transparent;
   cursor: var(--room-cursor);
 }
 body[data-view='paper'] #about {
-  display: block;
+  display: grid;
+  place-items: center;
+}
+#about button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: inherit;
+}
+#letter {
+  position: relative;
+  width: calc(0.85 * var(--sheet-width));
+  max-height: calc(0.9 * var(--sheet-height));
+  padding-bottom: 0.18em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #54392f80 transparent;
+  color: #281918;
+  font:
+    clamp(14px, 0.045 * var(--sheet-width), 0.04 * var(--sheet-height)) / 1.38 'Tereza Hand',
+    Georgia,
+    serif;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#letter h1 {
+  font-size: 1.5em;
+  font-weight: normal;
+  margin: 0;
+}
+#letter p {
+  margin: 0.88em 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #letter {
+    animation: reveal-letter 160ms ease-out;
+  }
+}
+@keyframes reveal-letter {
+  from {
+    opacity: 0;
+  }
 }
 body.inspecting:not(.rendering) .paper {
   display: block;
