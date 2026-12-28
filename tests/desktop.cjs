@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { checkPaper, checkCredits, checkOverview } = require('./content.cjs');
 const checkIcons = require('./icons.cjs');
 const checkPlayer = require('./player.cjs');
+const checkRoomImages = require('./room-images.cjs');
 const { chromium } = require('playwright-core');
 
 const url = process.argv[2] || 'http://127.0.0.1:4173/';
@@ -551,6 +552,7 @@ async function run() {
   );
   try {
     await checkOverview(browser, url);
+    await checkRoomImages(browser, url);
     for (const [width, height] of sizes) await check(browser, width, height);
   } finally {
     await browser.close();

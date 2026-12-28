@@ -257,6 +257,10 @@ a upraví cesty v kopii
 `index.html`. Názvy balíčků závisí na jejich obsahu. Úpravy dělej ve zdrojových
 souborech, složku `_site/` do Gitu nepřidávej.
 
+Při úpravě potisku nahraď `gear.webp` i oba snímky pokoje (`desk.webp` a
+`desk-lit.webp`). Při sestavení dostane každý z nich název podle svého obsahu.
+Po publikování test porovná obsah všech tří souborů z Pages s verzí v Gitu.
+
 Pro místní kontrolu produkční verze použij Node.js 22 nebo novější.
 
 ```sh

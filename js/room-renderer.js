@@ -72,7 +72,7 @@ export async function createRoomRenderer(canvas) {
     image('surfaces.webp?v=puppy-1'),
     image('light.webp?v=room-3'),
     image('lamp.webp?v=shelf-2'),
-    image('gear.webp?v=studio-3'),
+    image('gear.webp'),
     linkProgram(gl),
   ]);
   gl.useProgram(program);

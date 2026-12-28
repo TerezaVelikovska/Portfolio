@@ -1,5 +1,6 @@
 // Dev works directly from index.html. Pages only ships bundled browser code and assets.
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { build, transform } from 'esbuild';
 import { optimizeGeometry } from './room-geometry.mjs';
 
@@ -10,6 +11,21 @@ const target = 'es2022';
 // Do not publish bundles left over from an older local build.
 await rm(outdir, { recursive: true, force: true });
 await mkdir(outdir);
+
+// The print is visible in WebGL and both fallback renders. Give each image a
+// new path when its bytes change, even on caches that ignore query strings.
+const roomImages = new Map();
+for (const name of ['gear', 'desk', 'desk-lit']) {
+  const file = name + '.webp';
+  const bytes = await readFile('assets/room/' + file);
+  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  roomImages.set(file, name + '-' + hash + '.webp');
+}
+
+function versionRoomImages(source) {
+  for (const [file, versioned] of roomImages) source = source.replaceAll(file, versioned);
+  return source;
+}
 
 const { metafile } = await build({
   entryPoints,
@@ -24,10 +40,22 @@ const { metafile } = await build({
   minify: true,
   // Keep the original media, relative URLs and pixel-art cursors as authored.
   external: ['../assets/*'],
+  // Rewrite before bundling so the JS and worker hashes also reflect the artwork.
+  plugins: [
+    {
+      name: 'room-images',
+      setup(builder) {
+        builder.onLoad({ filter: /[/\\]room(-renderer)?\.js$/ }, async ({ path }) => ({
+          contents: versionRoomImages(await readFile(path, 'utf8')),
+          loader: 'js',
+        }));
+      },
+    },
+  ],
   metafile: true,
 });
 
-let html = await readFile('index.html', 'utf8');
+let html = versionRoomImages(await readFile('index.html', 'utf8'));
 for (const [file, { entryPoint, bytes, imports }] of Object.entries(metafile.outputs)) {
   if (!entryPoints.includes(entryPoint)) continue;
   const url = file.slice(outdir.length + 1);
@@ -56,6 +84,10 @@ await cp('assets', outdir + '/assets', {
     shortcuts.has(path.slice('assets/icons/'.length)),
 });
 
+for (const [file, versioned] of roomImages) {
+  await rename(outdir + '/assets/room/' + file, outdir + '/assets/room/' + versioned);
+}
+
 const geometry = await readFile('assets/room/room.bin');
 const packed = optimizeGeometry(geometry);
 await writeFile(outdir + '/assets/room/room.bin', packed);
@@ -63,7 +95,7 @@ console.log('Verified 3D geometry:', geometry.length, '→', packed.length, 'byt
 
 // The standalone project summaries must also work without a JS bundle.
 for (const file of ['projekty.html', 'projects.html']) {
-  await cp(file, outdir + '/' + file);
+  await writeFile(outdir + '/' + file, versionRoomImages(await readFile(file, 'utf8')));
 }
 for (const path of [
   'assets/school/cestovni-denicek/diary.css',
