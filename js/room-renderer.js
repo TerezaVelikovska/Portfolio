@@ -5,7 +5,7 @@ import { vertex, fragment } from './room-shaders.js';
 const asset = (file) => new URL('../assets/room/' + file, import.meta.url);
 
 async function loadGeometry() {
-  const response = await fetch(asset('room.bin?v=room-3'));
+  const response = await fetch(asset('room.bin?v=room-4'));
   if (!response.ok) throw new Error('Missing room geometry');
   const raw = response.body.pipeThrough(new DecompressionStream('gzip'));
   return decodeRoomGeometry(await new Response(raw).arrayBuffer());
@@ -70,9 +70,9 @@ export async function createRoomRenderer(canvas) {
   const [geometry, surfaces, light, lampMap, gear, program] = await Promise.all([
     loadGeometry(),
     image('surfaces.webp?v=puppy-1'),
-    image('light.webp?v=room-2'),
-    image('lamp.webp?v=shelf-1'),
-    image('gear.webp?v=studio-1'),
+    image('light.webp?v=room-3'),
+    image('lamp.webp?v=shelf-2'),
+    image('gear.webp?v=studio-2'),
     linkProgram(gl),
   ]);
   gl.useProgram(program);

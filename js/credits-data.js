@@ -9,8 +9,8 @@ export const catalog = {
   ],
   other: ['Další zdroje', 'Other sources'],
   custom: [
-    'Stůl podle rozměrů modelu UTESPELARE a bedýnka s deskami vznikly přímo pro tento pokoj.',
-    'The desk, based on the dimensions of the UTESPELARE, and the record crate were made for this room.',
+    'Stůl podle rozměrů modelu UTESPELARE, bedýnka s deskami a skateboard vznikly přímo pro tento pokoj. Potisk skateboardu je z mých fotek.',
+    'The desk (based on the dimensions of the UTESPELARE), record crate and skateboard were made for this room. I used my own photos for the skateboard graphic.',
   ],
   reference: ['Předloha pro bedýnku s deskami', 'Record crate reference'],
 };
@@ -288,6 +288,28 @@ export const models = [
     changes: [
       'Upravila jsem materiály a připojila prodlužovačku.',
       'I adjusted the materials and connected the power strip.',
+    ],
+  },
+  {
+    label: ['Sedací vak', 'Bean bag'],
+    author: 'pretty8034',
+    profile: 'https://sketchfab.com/pretty8034',
+    title: 'Bean Bag 3D Model',
+    source: 'https://skfb.ly/pGRsz',
+    changes: [
+      'Zjednodušila jsem záhyby a zesvětlila tmavou látku, aby v přítmí vynikl tvar vaku.',
+      'I simplified the folds and lightened the dark fabric to bring out the shape in low light.',
+    ],
+  },
+  {
+    label: ['Odpadkový koš', 'Wastebasket'],
+    author: 'ree27703',
+    profile: 'https://sketchfab.com/ree27703',
+    title: 'Garbage Can',
+    source: 'https://skfb.ly/poFrn',
+    changes: [
+      'Podle původního tvaru jsem vytvořila řidší kovovou síťku a zjednodušila okraj i dno.',
+      'I rebuilt the wire mesh with larger openings and simplified the rim and base.',
     ],
   },
 ];

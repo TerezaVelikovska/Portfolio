@@ -102,13 +102,13 @@ export const fragment = `#version 300 es
       if (material == 61) albedo = vec3(.19,.16,.17);
       if (material == 62) albedo = vec3(.155,.14,.164);
       if (material == 63) albedo = vec3(.244,.22,.228);
-      // Slots 64–107 are moving keys. The two shoes share one painted tile.
-      // The upper 192 rows hold the bag and shoes. The last 96 hold
-      // the record sleeve and the swatches for the tower and cord.
+      // The left half of the gear atlas holds the bag, shoes, record sleeve and PC.
+      // The floor props use atlas coordinates directly, with the origin at top left.
       if (material == 108 || material == 109) {
-        albedo = texture(gear,vec2(tex.x,(1.-tex.y)*192./288.)).rgb;
+        albedo = texture(gear,vec2(.5*tex.x,(1.-tex.y)*192./288.)).rgb;
       }
-      if (material == 141 || material == 142) albedo = texture(gear, vec2(tex.x,1.-tex.y)).rgb;
+      if (material == 141 || material == 142) albedo = texture(gear, vec2(.5*tex.x,1.-tex.y)).rgb;
+      if (material == 144) albedo = texture(gear, tex).rgb;
       if (material >= 124 && material <= 131) {
         // Filter within each printed card, including the half-texel inset.
         albedo = texture(surfaces, vec2(tex.x, 1.-tex.y)).rgb;

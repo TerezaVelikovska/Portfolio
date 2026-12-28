@@ -60,7 +60,7 @@ async function checkCredits(page, lang) {
         item.querySelector('small').textContent,
       ])
     );
-  assert.equal(rows.length, 24);
+  assert.equal(rows.length, 26);
   assert.equal(new Set(rows.map((row) => row[4])).size, rows.length);
   for (const row of rows) {
     for (const field of row) assert(field && text.includes(field), 'Missing credit: ' + field);

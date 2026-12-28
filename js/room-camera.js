@@ -3,9 +3,9 @@ import { clamp, mix } from './motion.js';
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const glass = [-0.1729, 0.3885, 1.1263]; // upper left of the inner bezel
 const middle = [0.0008, 0.3885, 1.0129];
-// Reach the outer Polaroids and wall hooks even on tall phone displays.
-const leftExtent = 0.33;
-export const rightExtent = 0.455;
+// Leave room to pan from the bean bag to the skateboard on tall phones.
+const leftExtent = 0.49;
+export const rightExtent = 0.505;
 const paperCentre = [-0.123, 0.04, 0.7525];
 const paperAngle = 0.136;
 // Portrait sheet in metres, shared by the camera, hit area and still view.
@@ -21,7 +21,7 @@ const corner = paperCentre.map((v, i) => v - (across[i] + down[i]) / 2);
 export function roomCamera({ width, height, paperFit, inspecting, x, y, zoom, realtime }) {
   let still;
   // At rest aim just below the CRT, keeping the keyboard and desk in frame.
-  const focal = Math.max(0.79 * height, Math.min(0.902 * width, 1.55 * height));
+  const focal = Math.max(0.79 * height, Math.min(0.826 * width, 1.435 * height));
   const shift = (realtime ? 1 - zoom : 0) * Math.min(1, width / height);
   // A small horizontal drag on a narrow phone can reveal either end of the desk.
   const overflow = Math.max(0, (x > 0 ? rightExtent : leftExtent) * height - 0.5 * width);

@@ -487,7 +487,7 @@ async function check(browser, width, height) {
   await command('credits');
   assert(await page.locator('#credits').isVisible());
   const sources = page.locator('#credits li .source');
-  assert.equal(await sources.count(), 24);
+  assert.equal(await sources.count(), 26);
   if (width === 1366 || width === 360) await checkCredits(page, 'cs');
   for (const title of ['Pokémon Cards', 'Soda & Energy Drink Pack', 'Valorant Chibi', 'Lego Ninjago']) {
     assert.match(
@@ -502,6 +502,8 @@ async function check(browser, width, height) {
     ['Climbing shoe: OCUN', '6Xnrw'],
     ['Carabiner', 'pv7NV'],
     ['Desktop Computer', 'oLMFq'],
+    ['Bean Bag 3D Model', 'pGRsz'],
+    ['Garbage Can', 'poFrn'],
   ]) {
     assert.equal(await sources.filter({ hasText: title }).getAttribute('href'), 'https://skfb.ly/' + id);
   }

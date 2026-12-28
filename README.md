@@ -47,7 +47,8 @@ lze tažením po volném místě prohlédnout i obě strany stolu.
 
 Černým vypínačem na podstavci krémové lampy vpravo za fotkami rozsvítíš nebo zhasneš.
 Lampa zůstane ve zvoleném stavu i po návratu z plochy počítače.
-Přejetím prstem doleva na úzkém displeji uvidíš i věšák s taškou a párem lezeček.
+Přejetím prstem doleva na úzkém displeji uvidíš věšák s taškou a lezečkami,
+koš a skateboard opřený o stěnu. Přejetím doprava se dostaneš k sedacímu vaku.
 
 Geometrii z Blenderu ukládá `assets/room/room.bin` v bezeztrátovém formátu RMG1
 s kompresí gzip. WebGL 2 vykreslí
@@ -55,8 +56,9 @@ pokoj jedním voláním, jen při změně pohledu nebo světla. V souboru `light
 je v RGB osvětlení místnosti a v alfa kanálu příspěvek zapnuté obrazovky.
 `lamp.webp` obsahuje předpočítané stíny lampy pro otevřené a zavřené víko
 gramofonu. Drobnější předměty používají světlo uložené přímo ve vrcholech.
-Taška, lezečky bez nápisu, potisk první desky a barvy skříně počítače a kabelu
-sdílejí texturu `gear.webp` o rozměrech 256 × 288 px.
+Levá polovina textury `gear.webp` (512 × 288 px) patří tašce, lezečkám, obalu
+první desky, skříni počítače a kabelu. Vpravo je látka sedacího vaku, barvy koše
+a potisk skateboardu z fotografií skutečné desky. Kolečka a osy mají vlastní geometrii.
 Figurky Killjoy a Cole ZX, tři svazky mangy na polici, osm karet Pokémon na zdi
 a plechovka Bloxy Cola vedle sluchátek využívají volné místo v textuře `surfaces.webp`.
 Stejnou texturu používá pět polaroidů nad gramofonem (každý 44 × 44 pixelů)
