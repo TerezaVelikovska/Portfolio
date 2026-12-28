@@ -231,6 +231,7 @@ async function check(browser, width, height) {
 
   const res = await page.goto(url, { waitUntil: 'load', timeout: 30000 });
   assert.equal(res.status(), 200);
+  assert.doesNotMatch(await res.text(), /data-icon="youtube"|aria-controls="video"/);
   assert(await page.locator('.screen').isHidden());
   assert(await monitor.isVisible());
   const hints = () =>

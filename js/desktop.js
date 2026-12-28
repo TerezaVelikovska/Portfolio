@@ -14,12 +14,18 @@ export function setupDesktop() {
     document.querySelector('.tasks')
   );
 
-  // Keep the original shortcut order, but don't offer an empty player.
+  // Only create the Video shortcut when a recording is available.
   const player = document.getElementById('video');
-  if (player.querySelector('video[src], video source[src]')) {
+  if (player.querySelector('video[src]:not([src=""]), video source[src]:not([src=""])')) {
+    const welcome = document.querySelector('.shortcut[aria-controls="welcome"]');
+    welcome.insertAdjacentHTML(
+      'beforebegin',
+      `<button type="button" class="shortcut" data-icon="youtube" aria-controls="video">
+        <span class="art" aria-hidden="true"></span>
+        <span class="caption">Video</span>
+      </button>`
+    );
     setupPlayer(player);
-  } else {
-    document.querySelector('.shortcut[aria-controls="video"]').remove();
   }
 
   for (const shortcut of document.querySelectorAll('.shortcut[aria-controls]')) {
