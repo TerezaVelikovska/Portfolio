@@ -114,7 +114,18 @@ async function checkOverview(browser, url) {
           data.hasPart.map((item) => item.name)
         );
       }
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      // Navigation can commit before the stylesheet and typeface have arrived.
+      await page.waitForLoadState('load');
+      const layout = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return {
+          display: getComputedStyle(document.querySelector('article')).display,
+          width: document.documentElement.scrollWidth,
+          viewport: innerWidth,
+        };
+      });
+      assert.equal(layout.display, 'grid', 'Missing overview styles for ' + lang);
+      assert(layout.width <= layout.viewport, lang + ' overview overflows: ' + layout.width);
       assert.equal(await page.locator('.intro a').evaluate((a) => a.href), new URL('./', url).href);
       await page.locator('header a').click();
     }
