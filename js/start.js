@@ -1,9 +1,13 @@
+import { setupCredits } from './credits.js';
+
 // The labels and dividers are the original SVG. Each row is a native button.
 export function setupStartMenu(manager, stopDesktop) {
   const start = document.querySelector('.start-mark');
   const menu = document.getElementById('start-menu');
   const rows = [...menu.querySelectorAll('button')];
   const credits = document.getElementById('credits');
+
+  setupCredits(credits);
 
   function show(open, index) {
     menu.hidden = !open;

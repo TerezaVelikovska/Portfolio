@@ -75,7 +75,7 @@ export const fragment = `#version 300 es
     flat in int material;
     uniform vec3 camera;
     uniform float power, paperFocus, paperEdge;
-    uniform sampler2D surfaces, light, lampMap, gear;
+    uniform sampler2D surfaces, light, lampMap, gear, handwriting;
     uniform float lamp, lidClosed;
     out vec4 pixel;
 
@@ -123,7 +123,8 @@ export const fragment = `#version 300 es
       if (material == 17) {
         vec2 uv = clamp(vec2(tex.x*.69,1.-tex.y), .01, .99);
         vec3 blank = texture(surfaces, (vec2(896.) + uv*128.)/1024.).rgb;
-        albedo = mix(albedo, blank, smoothstep(.015,.27,paperFocus));
+        float ink = texture(handwriting, vec2(tex.x,1.-tex.y)).a;
+        albedo = mix(blank, vec3(.208,.141,.192), .81 * ink * (1.-smoothstep(.015,.27,paperFocus)));
       }
       if (material == 3) albedo = vec3(.183, .175, .195);
       vec4 irradiance = material < 15 ? texture(light, baked.xy) : baked;
@@ -141,9 +142,6 @@ export const fragment = `#version 300 es
               + cool * .17 * pow(fill, 6.) + vec3(.04,.04,.055) * pow(1.-abs(n.y),.6);
       } else {
         color += (.061*warm*pow(key,5.) + .056*cool*pow(fill,5.)) * (material==0 ? .13 : 1.);
-        // Alpha stores a second, independently shadowed area light at the glass.
-        float spill = max(0., (irradiance.a - .251) / .749);
-        float bounce = exp(-3.1*length(pos-vec3(0.,.70,1.05)));
         if (material == 0) color *= vec3(.74,.74,.79);
         if (material == 19 || material == 20) color = albedo * (.82 + .48*irradiance.rgb);
         if (material == 142) color = albedo * (.43 + .82 * irradiance.rgb);
@@ -179,8 +177,13 @@ export const fragment = `#version 300 es
           // Warm bounce near the vinyl player, cool spill on the picture-frame side.
           color += vec3(.095,.036,.009)*exp(-2.2*length(pos-vec3(-.71,.94,1.25)));
         }
-        color += power * vec3(.26,.64,1.) * (spill*(.39+.47*albedo) + bounce*.35*albedo);
-        if (material==11) color += power * vec3(.06,.68,.38);
+        if (power > 0.) {
+          // Alpha stores a second, independently shadowed area light at the glass.
+          float spill = max(0., (irradiance.a - .251) / .749);
+          float bounce = exp(-3.1*length(pos-vec3(0.,.70,1.05)));
+          color += power * vec3(.26,.64,1.) * (spill*(.39+.47*albedo) + bounce*.35*albedo);
+          if (material==11) color += power * vec3(.06,.68,.38);
+        }
       }
       if (lamp > 0.) {
         // Area samples ray-traced against the desk, shade, PC and props.

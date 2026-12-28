@@ -155,8 +155,11 @@ function addDetail(reader, shots) {
     },
     { passive: true }
   );
+  view.addEventListener('touchcancel', () => {
+    start = null;
+  });
   view.addEventListener('touchend', (event) => {
-    if (!start || view.classList.contains('enlarged')) return;
+    if (!start || event.touches.length || view.classList.contains('enlarged')) return;
     const end = event.changedTouches[0];
     const dx = end.clientX - start.clientX;
     const dy = end.clientY - start.clientY;

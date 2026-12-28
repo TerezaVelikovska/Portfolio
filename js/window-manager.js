@@ -1,3 +1,4 @@
+import { reducedMotion } from './motion.js';
 import { t } from './language.js';
 
 // One manager per desktop. Each window owns its last position, including while hidden.
@@ -182,7 +183,13 @@ export class WindowManager {
     }
     const next = [...this.#windows.values()].reverse().find((item) => !item.minimized);
     this.#activate(next);
-    const target = close ? next?.bar || this.#tasks.lastElementChild : win.task;
+    // Closing the last window should leave keyboard users on its launcher.
+    const target = close
+      ? (next?.bar ??
+        this.#tasks.lastElementChild ??
+        document.querySelector(`button[aria-controls="${win.el.id}"].shortcut`) ??
+        document.querySelector('.start-mark'))
+      : win.task;
     target?.focus({ preventScroll: true });
   }
 
@@ -194,7 +201,7 @@ export class WindowManager {
       win.motion.reverse();
       return;
     }
-    if (!el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!el.animate || reducedMotion.matches) {
       el.hidden = minimized;
       return;
     }

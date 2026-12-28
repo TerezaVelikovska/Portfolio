@@ -1,0 +1,83 @@
+const assert = require('node:assert/strict');
+
+// The sketch is deliberately abstract. Compare the extents of the strokes
+// with DOM lines, without depending on a particular engine's font rasterizer.
+async function checkPaper(page) {
+  const result = await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    const canvas = document.querySelector('.paper canvas');
+    const { width, height } = canvas;
+    const pixels = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+    const letter = document.getElementById('letter');
+    const box = letter.getBoundingClientRect();
+    const scale = (0.85 * width) / box.width;
+    const range = document.createRange();
+    const ends = [];
+    for (const paragraph of letter.children) {
+      range.selectNodeContents(paragraph);
+      for (const rect of range.getClientRects()) {
+        const y = Math.round(
+          height / 2 + (rect.top + rect.height * 0.55 - box.top - box.height / 2) * scale
+        );
+        const expected = Math.round(width / 2 + (rect.right - box.left - box.width / 2) * scale);
+        let last = 0;
+        for (let row = y - 3; row <= y + 4; row++) {
+          for (let col = last; col < width; col++) {
+            if (pixels[(row * width + col) * 4 + 3] > 60) last = col;
+          }
+        }
+        ends.push([expected, last]);
+      }
+    }
+    return ends;
+  });
+  assert(result.length > 4);
+  for (const [expected, actual] of result) {
+    assert(Math.abs(expected - actual) < 11, 'Paper line ends at ' + actual + ', expected ' + expected);
+  }
+  return result[0][1];
+}
+
+async function checkCredits(page, lang) {
+  const url = await page.locator('link[rel="author"]').evaluate((el) => el.href);
+  assert.equal(await page.locator('a.credits').evaluate((el) => el.href), url);
+  assert(new URL(url).pathname.endsWith(lang === 'en' ? '/credits-en.txt' : '/credits.txt'));
+  const file = await page.request.get(url);
+  assert(file.ok());
+  const text = await file.text();
+  const credits = page.locator('#credits .window-body');
+  const rows = await credits
+    .locator('li')
+    .evaluateAll((items) =>
+      items.map((item) => [
+        item.querySelector('b').textContent,
+        item.querySelector('a').textContent,
+        item.querySelector('a').href,
+        item.querySelector('.source').textContent,
+        item.querySelector('.source').href,
+        item.querySelector('small').textContent,
+      ])
+    );
+  assert.equal(rows.length, 24);
+  assert.equal(new Set(rows.map((row) => row[4])).size, rows.length);
+  for (const row of rows) {
+    for (const field of row) assert(field && text.includes(field), 'Missing credit: ' + field);
+  }
+  for (const link of ['https://creativecommons.org/licenses/by/4.0/', 'https://skfb.ly/oIZTS']) {
+    assert(text.includes(link));
+    assert((await credits.locator('a[href="' + link + '"]').count()) > 0);
+  }
+  assert(await credits.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  assert(
+    await credits
+      .locator('a')
+      .evaluateAll((links) =>
+        links.every(
+          (a) => a.protocol === 'https:' && a.target === '_blank' && a.relList.contains('noopener')
+        )
+      )
+  );
+}
+module.exports = { checkPaper, checkCredits };

@@ -1,5 +1,6 @@
 // Run against the local server or the published Pages subdirectory. No test code ships.
 const assert = require('node:assert/strict');
+const { checkPaper, checkCredits } = require('./content.cjs');
 const checkIcons = require('./icons.cjs');
 const checkPlayer = require('./player.cjs');
 const { chromium } = require('playwright-core');
@@ -298,6 +299,7 @@ async function check(browser, width, height) {
   }
   if (paperFirst) {
     const paper = page.locator('.paper');
+    await checkPaper(page);
     assert(await paper.evaluate((el) => el.offsetHeight > el.offsetWidth));
     if (!touch) {
       await paper.hover();
@@ -485,16 +487,7 @@ async function check(browser, width, height) {
   assert(await page.locator('#credits').isVisible());
   const sources = page.locator('#credits li .source');
   assert.equal(await sources.count(), 24);
-  const modelLinks = await sources.evaluateAll((links) => links.map((a) => a.href));
-  assert.equal(new Set(modelLinks).size, 24);
-  if (width === 1366) {
-    const credits = await page.request.get(
-      await page.locator('link[rel="author"]').evaluate((el) => el.href)
-    );
-    assert(credits.ok());
-    const text = await credits.text();
-    for (const link of modelLinks) assert(text.includes(link), link);
-  }
+  if (width === 1366 || width === 360) await checkCredits(page, 'cs');
   for (const title of ['Pokémon Cards', 'Soda & Energy Drink Pack', 'Valorant Chibi', 'Lego Ninjago']) {
     assert.match(
       await sources.filter({ hasText: title }).getAttribute('href'),
@@ -528,13 +521,13 @@ async function check(browser, width, height) {
       () => document.querySelector('.lamp').getBoundingClientRect().right > innerWidth
     );
     const cdp = await page.context().newCDPSession(page);
-    const swipe = (type, x) =>
+    const swipe = (type, clientX) =>
       cdp.send('Input.dispatchTouchEvent', {
         type,
-        touchPoints: x == null ? [] : [{ x, y: 110 }],
+        touchPoints: clientX === undefined ? [] : [{ x: clientX, y: 110 }],
       });
     await swipe('touchStart', 330);
-    for (const x of [270, 210, 150, 90, 30]) await swipe('touchMove', x);
+    for (const clientX of [270, 210, 150, 90, 30]) await swipe('touchMove', clientX);
     await swipe('touchEnd');
     await cdp.detach();
     const lamp = page.locator('.lamp');

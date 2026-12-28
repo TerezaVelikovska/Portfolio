@@ -1,5 +1,6 @@
 // node tests/mobile.cjs http://127.0.0.1:4173/ webkit
 const assert = require('node:assert/strict');
+const { checkPaper, checkCredits } = require('./content.cjs');
 const { chromium, firefox, webkit } = require('playwright-core');
 const [, , url = 'http://127.0.0.1:4173/', engine = 'chromium'] = process.argv;
 
@@ -36,7 +37,17 @@ async function run() {
     // First launch in portrait, before any resize, must work even when the
     // browser's preferred language is English.
     assert.equal(await page.locator('html').getAttribute('lang'), 'cs');
+    const csTitle = await checkPaper(page);
+    assert(
+      !requests.some((path) =>
+        /\/(?:school|graphics|icons)\/|\/(?:desktop\.webp|click\.mp3|player\.svg|sound_\w+\.svg)$/.test(
+          path
+        )
+      ),
+      'Desktop media loaded in the room'
+    );
     await page.locator('[data-language="en"]').tap();
+    assert((await checkPaper(page)) < csTitle, 'The English title should have shorter strokes');
     assert.equal(await page.locator('.paper .interaction-label').textContent(), 'about me');
     await page.evaluate(() => document.fonts.ready);
     assert(
@@ -97,6 +108,7 @@ async function run() {
     await command('credits');
     await page.locator('#credits').waitFor();
     assert.equal(await page.locator('#credits li b').first().textContent(), 'Room');
+    await checkCredits(page, 'en');
     await command('restart');
     await page.waitForSelector('body.ready:not([data-switching]) .screen:not([inert])');
     assert(await page.locator('#credits').isHidden());
@@ -135,13 +147,21 @@ async function run() {
     await page.locator('#graphics [aria-label="Posunout dolů"]').tap();
     await page.waitForFunction(() => document.querySelector('#project-reader').scrollTop > 0);
 
+    const pageChoice = page.locator('#graphics .page-picker select');
+    await pageChoice.selectOption({ index: 6 });
     await page.setViewportSize({ width: 800, height: 360 });
     await page.waitForFunction(
       () => innerWidth > innerHeight && document.querySelector('#project-reader').clientWidth > 600
     );
+    await page.waitForFunction(() => {
+      const viewport = document.getElementById('project-reader');
+      const pages = viewport.querySelectorAll('.reader-page');
+      return Math.abs(viewport.scrollTop - (pages[6].offsetTop - pages[0].offsetTop)) <= 2;
+    });
+    assert.equal(await pageChoice.evaluate((choice) => choice.selectedIndex), 6);
     await page.locator('#graphics .page-next').tap();
     await page.waitForFunction(
-      () => document.querySelector('#graphics .page-picker select').selectedIndex > 0
+      () => document.querySelector('#graphics .page-picker select').selectedIndex === 7
     );
     await page.locator('#graphics .projects-back').tap();
     await card.waitFor();

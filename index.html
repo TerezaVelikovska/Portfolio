@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#000000">
     <title>Tereza Velikovská | Portfolio</title>
-    <link rel="author" href="./assets/room/credits.txt?v=room-2" data-en-href="./assets/room/credits-en.txt?v=room-2">
+    <link rel="author" href="./assets/room/credits.txt?v=room-3" data-en-href="./assets/room/credits-en.txt?v=room-3">
     <link rel="icon" href="./assets/info.svg">
     <link rel="preload" href="./assets/room/tereza.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="./assets/room/desk.webp?v=room-3" as="image" fetchpriority="high">
+    <link rel="preload" href="./assets/room/desk.webp?v=room-4" as="image" fetchpriority="high">
     <link rel="stylesheet" href="./css/main.css">
     <script type="module" src="./js/main.js"></script>
   </head>
   <body data-view="room">
     <div class="room" aria-hidden="true">
       <div class="still">
-        <img draggable="false" alt="" width="1540" height="1540" fetchpriority="high" src="./assets/room/desk.webp?v=room-3">
+        <img draggable="false" alt="" width="1540" height="1540" fetchpriority="high" src="./assets/room/desk.webp?v=room-4">
       </div>
-      <canvas class="scene"></canvas>
+      <canvas class="scene" data-worker="./js/room-worker.js"></canvas>
     </div>
-    <div class="language-switch" role="group" aria-label="Jazyk" data-en-label="Language">
+    <div class="language-switch" role="region" aria-label="Jazyk" data-en-label="Language">
       <button type="button" lang="cs" data-language="cs" aria-label="Čeština" aria-pressed="true">CZ</button>
       <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">ENG</button>
     </div>
@@ -39,8 +39,8 @@
              fetchpriority="high" draggable="false" alt="">
         <main class="desktop" aria-label="Pracovní plocha" data-en-label="Desktop">
           <button type="button" class="sound-toggle" aria-label="Zvuk kliknutí" data-en-label="Mouse click sound" aria-pressed="true">
-            <img src="./assets/sound_on.svg" width="525" height="457" alt="" draggable="false">
-            <img src="./assets/sound_off.svg" width="563" height="457" alt="" draggable="false">
+            <img data-desktop-src="./assets/sound_on.svg" width="525" height="457" alt="" draggable="false">
+            <img data-desktop-src="./assets/sound_off.svg" width="563" height="457" alt="" draggable="false">
           </button>
           <div class="shortcuts" role="group" aria-label="Ikony na ploše" data-en-label="Desktop icons">
             <button type="button" class="shortcut" data-icon="paper_picture" aria-controls="graphics">
@@ -52,7 +52,7 @@
               <span class="caption" data-en="School projects">Školní projekty</span>
             </button>
             <button type="button" class="shortcut" data-icon="globe" aria-controls="welcome">
-              <span class="art" aria-hidden="true"><span class="sphere"><img src="./assets/icons/globe.png" width="62" height="31" alt="" draggable="false"></span></span>
+              <span class="art" aria-hidden="true"><span class="sphere"><img data-desktop-src="./assets/icons/globe.png" width="62" height="31" alt="" draggable="false"></span></span>
               <span class="caption">Hello World</span>
             </button>
           </div>
@@ -64,7 +64,7 @@
               <button type="button" class="close" data-action="close" aria-label="Zavřít" data-en-label="Close"></button>
             </header>
             <div class="window-body greeting" lang="en">
-              <img src="./assets/info.svg" alt="" draggable="false" width="96" height="96">
+              <img data-desktop-src="./assets/info.svg" alt="" draggable="false" width="96" height="96">
               <p>Hello world!</p>
               <button type="button" data-action="close">Hello!</button>
             </div>
@@ -143,148 +143,64 @@
               <button type="button" aria-label="Posunout dolů" data-en-label="Scroll down"><svg aria-hidden="true"><use href="./assets/gallery.svg#down"/></svg></button>
             </div>
           </template>
-          <section class="window player" hidden id="video" role="dialog" aria-labelledby="video-title" data-task="Video">
-            <header class="titlebar" tabindex="0" role="group" aria-label="Přesunout okno šipkami" data-en-label="Move window with arrow keys">
-              <h1 id="video-title" lang="en" aria-label="Hey, it's me:)">
-                <svg aria-hidden="true"><use href="./assets/player.svg?v=2#title"/></svg>
-              </h1>
-              <button type="button" data-action="minimize" aria-label="Minimalizovat" data-en-label="Minimize">
-                <svg aria-hidden="true"><use href="./assets/player.svg?v=2#minimize"/></svg>
-              </button>
-              <button type="button" data-action="maximize" aria-label="Maximalizovat" data-en-label="Maximize">
-                <svg aria-hidden="true"><use href="./assets/player.svg?v=2#maximize"/></svg>
-              </button>
-              <button type="button" data-action="close" aria-label="Zavřít" data-en-label="Close">
-                <svg aria-hidden="true"><use href="./assets/player.svg?v=2#close"/></svg>
-              </button>
-            </header>
-            <video playsinline preload="metadata" data-preview-duration="30" aria-label="Hey, it's me:)"></video>
-            <div class="timeline">
-              <input type="range" min="0" value="0" step="0.01" aria-label="Čas přehrávání" data-en-label="Playback position">
-              <output aria-hidden="true"></output>
-            </div>
-            <div class="transport">
-              <div class="playback">
-                <button type="button" data-media="play" aria-label="Přehrát" data-en-label="Play">
-                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#play"/></svg>
+          <template id="video-template">
+            <section class="window player" hidden id="video" role="dialog" aria-labelledby="video-title" data-task="Video">
+              <header class="titlebar" tabindex="0" role="group" aria-label="Přesunout okno šipkami" data-en-label="Move window with arrow keys">
+                <h1 id="video-title" lang="en" aria-label="Hey, it's me:)">
+                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#title"/></svg>
+                </h1>
+                <button type="button" data-action="minimize" aria-label="Minimalizovat" data-en-label="Minimize">
+                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#minimize"/></svg>
                 </button>
-                <button type="button" data-media="pause" aria-label="Pozastavit" data-en-label="Pause">
-                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#pause"/></svg>
+                <button type="button" data-action="maximize" aria-label="Maximalizovat" data-en-label="Maximize">
+                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#maximize"/></svg>
                 </button>
-                <button type="button" data-media="stop" aria-label="Zastavit" data-en-label="Stop">
-                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#stop"/></svg>
+                <button type="button" data-action="close" aria-label="Zavřít" data-en-label="Close">
+                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#close"/></svg>
                 </button>
+              </header>
+              <video playsinline preload="metadata" data-preview-duration="30" aria-label="Hey, it's me:)"></video>
+              <div class="timeline">
+                <input type="range" min="0" value="0" step="0.01" aria-label="Čas přehrávání" data-en-label="Playback position">
+                <output aria-hidden="true"></output>
               </div>
-              <div class="seek">
-                <button type="button" data-media="first" aria-label="Na začátek" data-en-label="Go to start">
-                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#first"/></svg>
-                </button>
-                <button type="button" data-media="rewind" aria-label="O 5 sekund zpět" data-en-label="Skip back 5 seconds">
-                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#rewind"/></svg>
-                </button>
-                <button type="button" data-media="forward" aria-label="O 5 sekund vpřed" data-en-label="Skip forward 5 seconds">
-                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#forward"/></svg>
-                </button>
-                <button type="button" data-media="last" aria-label="Na konec" data-en-label="Go to end">
-                  <svg aria-hidden="true"><use href="./assets/player.svg?v=2#last"/></svg>
-                </button>
+              <div class="transport">
+                <div class="playback">
+                  <button type="button" data-media="play" aria-label="Přehrát" data-en-label="Play">
+                    <svg aria-hidden="true"><use href="./assets/player.svg?v=2#play"/></svg>
+                  </button>
+                  <button type="button" data-media="pause" aria-label="Pozastavit" data-en-label="Pause">
+                    <svg aria-hidden="true"><use href="./assets/player.svg?v=2#pause"/></svg>
+                  </button>
+                  <button type="button" data-media="stop" aria-label="Zastavit" data-en-label="Stop">
+                    <svg aria-hidden="true"><use href="./assets/player.svg?v=2#stop"/></svg>
+                  </button>
+                </div>
+                <div class="seek">
+                  <button type="button" data-media="first" aria-label="Na začátek" data-en-label="Go to start">
+                    <svg aria-hidden="true"><use href="./assets/player.svg?v=2#first"/></svg>
+                  </button>
+                  <button type="button" data-media="rewind" aria-label="O 5 sekund zpět" data-en-label="Skip back 5 seconds">
+                    <svg aria-hidden="true"><use href="./assets/player.svg?v=2#rewind"/></svg>
+                  </button>
+                  <button type="button" data-media="forward" aria-label="O 5 sekund vpřed" data-en-label="Skip forward 5 seconds">
+                    <svg aria-hidden="true"><use href="./assets/player.svg?v=2#forward"/></svg>
+                  </button>
+                  <button type="button" data-media="last" aria-label="Na konec" data-en-label="Go to end">
+                    <svg aria-hidden="true"><use href="./assets/player.svg?v=2#last"/></svg>
+                  </button>
+                </div>
+                <input class="volume" type="range" min="0" max="100" value="50" aria-label="Hlasitost" data-en-label="Volume">
               </div>
-              <input class="volume" type="range" min="0" max="100" value="50" aria-label="Hlasitost" data-en-label="Volume">
-            </div>
-          </section>
+            </section>
+          </template>
           <section class="window" hidden id="credits" role="dialog" aria-labelledby="credits-title" data-task="Credits">
             <header class="titlebar" tabindex="0" role="group" aria-label="Přesunout okno šipkami" data-en-label="Move window with arrow keys">
               <h1 id="credits-title" lang="en">Credits</h1>
               <button type="button" class="minimize" data-action="minimize" aria-label="Minimalizovat" data-en-label="Minimize"></button>
               <button type="button" class="close" data-action="close" aria-label="Zavřít" data-en-label="Close"></button>
             </header>
-            <div class="window-body" tabindex="0" role="region" aria-label="Autoři a licence" data-en-label="Credits and licenses">
-              <div class="catalog">
-                <h2 data-en="3D artists">Autoři 3D modelů</h2>
-                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
-                <p data-en="I adapted the Sketchfab models for this room by adjusting the scale and lighting, simplifying the geometry and reducing texture sizes.">Modely ze Sketchfabu jsem pro pokoj upravila. Změnila jsem měřítko a osvětlení, zjednodušila geometrii a zmenšila textury.</p>
-              </div>
-              <ul>
-                <li><b data-en="Room">Pokoj</b> <a href="https://sketchfab.com/yaoz2" target="_blank" rel="noopener">Yao Zhong</a>
-                <a class="source" href="https://sketchfab.com/3d-models/bedroom-empty-wip-56d51ffc593e4c74bc0e4f910bf23568" target="_blank" rel="noopener">Bedroom (Empty)  ----&gt; WIP</a>
-                <small data-en="Removed the window and replaced the walls, floor and surface finishes.">Odstranění okna, nové stěny, podlaha a povrchy.</small></li>
-                <li><b data-en="Computer">Počítač</b> <a href="https://sketchfab.com/BrushDip" target="_blank" rel="noopener">BrushDip</a>
-                <a class="source" href="https://sketchfab.com/3d-models/3d-computer-sketchfab-weekly-11-mar23-d9931a9aba7c4ea1bc12b2a59dcef16e" target="_blank" rel="noopener">3d computer  - Sketchfab Weekly - 11 Mar&#x27;23</a>
-                <small data-en="Changed the colors, keyboard, cables and display. Removed the stand and animation.">Úprava barev, klávesnice, kabelů a obrazovky. Odstranění podstavce a animace.</small></li>
-                <li><b data-en="Shelf">Police</b> <a href="https://sketchfab.com/lianhaggis" target="_blank" rel="noopener">lianhaggis</a>
-                <a class="source" href="https://sketchfab.com/3d-models/shelf-2ace7dd7c0394448944626773a99953d" target="_blank" rel="noopener">Shelf</a>
-                <small data-en="Resized the shelf and gave it a matte black finish.">Matný černý povrch a úprava rozměrů.</small></li>
-                <li><b data-en="Mouse">Myš</b> <a href="https://sketchfab.com/harshvardhan.kr.dwivedi2005" target="_blank" rel="noopener">Har V Studio</a>
-                <a class="source" href="https://sketchfab.com/3d-models/ps1-style-old-mouse-4982ecb111c04ed293a441fdbf0dfc60" target="_blank" rel="noopener">PS1 Style Old Mouse</a>
-                <small data-en="Adjusted the shape and cable and added a black finish.">Černý povrch, úprava tvaru a kabelu.</small></li>
-                <li><b data-en="Headphones">Sluchátka</b> <a href="https://sketchfab.com/a.aazhgirevich" target="_blank" rel="noopener">a.aazhgirevich</a>
-                <a class="source" href="https://sketchfab.com/3d-models/marshall-headphones-9c1a2bfb948f4a109f75c288fd8896c9" target="_blank" rel="noopener">Marshall Headphones</a>
-                <small data-en="Changed the materials and placed the headphones on the desk.">Nové materiály a poloha na stole.</small></li>
-                <li><b data-en="Landscape frame">Rámeček na šířku</b> <a href="https://sketchfab.com/pedrohfds" target="_blank" rel="noopener">PedroFlorencio (pedrohfds)</a>
-                <a class="source" href="https://sketchfab.com/3d-models/photo-frame-7c248d87fc644bcda9a061b64daea3ea" target="_blank" rel="noopener">Photo Frame</a>
-                <small data-en="Updated the finish and added a stylized photo of my dog.">Nový povrch a stylizovaná fotka pejska.</small></li>
-                <li><b data-en="Portrait frame">Rámeček na výšku</b> <a href="https://sketchfab.com/VeritasCH" target="_blank" rel="noopener">Livia Chandra</a>
-                <a class="source" href="https://sketchfab.com/3d-models/photo-frame-of-dog-43ae709575004f36b6f622c5a439c998" target="_blank" rel="noopener">Photo Frame of Dog</a>
-                <small data-en="Updated the finish and added a stylized photo of my dog.">Nový povrch a stylizovaná fotka pejska.</small></li>
-                <li><b data-en="Paper">Papír</b> <a href="https://sketchfab.com/pozo3d" target="_blank" rel="noopener">pozo3d</a>
-                <a class="source" href="https://sketchfab.com/3d-models/folded-wrinkled-paper-9a1d10ebb9a241ffa37b6f6df4adc1f0" target="_blank" rel="noopener">Folded Wrinkled Paper</a>
-                <small data-en="Added a new texture with a hint of handwriting.">Nová textura s náznakem rukopisu.</small></li>
-                <li><b data-en="Coat rack">Věšák</b> <a href="https://sketchfab.com/Boxroom_3D" target="_blank" rel="noopener">Boxroom 3D</a>
-                <a class="source" href="https://skfb.ly/pxxOA" target="_blank" rel="noopener">Hook Rack Hanger</a>
-                <small data-en="Simplified the five hooks and adjusted the wood and metal tones.">Zjednodušení pěti háčků a úprava odstínu dřeva a kovu.</small></li>
-                <li><b data-en="Bag">Taška</b> <a href="https://sketchfab.com/ShadowAssetStore" target="_blank" rel="noopener">ShadowAssetsStore</a>
-                <a class="source" href="https://skfb.ly/orFQU" target="_blank" rel="noopener">コートを解いて作ったバッグ bag made by untying a coat.</a>
-                <small data-en="Adjusted the strap to hang from the hook and added a loop for the carabiner.">Úprava popruhu pro zavěšení na háček a přidání poutka na karabinu.</small></li>
-                <li><b data-en="Climbing shoes">Lezečky</b> <a href="https://sketchfab.com/PolarNick239" target="_blank" rel="noopener">PolarNick239</a>
-                <a class="source" href="https://skfb.ly/6Xnrw" target="_blank" rel="noopener">Climbing shoe: OCUN</a>
-                <small data-en="Mirrored the shoe to make a pair, removed the logo from the new texture and added pull tabs.">Zrcadlení boty do páru, nová textura bez loga a doplnění poutek.</small></li>
-                <li><b data-en="Carabiner">Karabina</b> <a href="https://sketchfab.com/nickdesigner44" target="_blank" rel="noopener">Nick_D1 (nickdesigner44)</a>
-                <a class="source" href="https://skfb.ly/pv7NV" target="_blank" rel="noopener">Carabiner</a>
-                <small data-en="Simplified the shape and adjusted the finish of the metal and red locking sleeve.">Zjednodušení tvaru a úprava povrchu kovu a červené pojistky.</small></li>
-                <li><b data-en="Desk lamp">Stolní lampa</b> <a href="https://sketchfab.com/SilkovM" target="_blank" rel="noopener">Maxim Silkov</a>
-                <a class="source" href="https://skfb.ly/oEqsp" target="_blank" rel="noopener">Retro Table Lamp</a>
-                <small data-en="Added a cream finish, simplified the geometry and added a working switch, a cord and lighting with shadows.">Krémový lak, zjednodušená geometrie, pohyblivý vypínač, kabel a osvětlení se stíny.</small></li>
-                <li><b data-en="Turntable">Gramofon</b> <a href="https://sketchfab.com/AleixoAlonso" target="_blank" rel="noopener">AleixoAlonso</a>
-                <a class="source" href="https://sketchfab.com/3d-models/yamaha-tt-300-record-player-3577a2a1a0c24218bd5d768beccf218e" target="_blank" rel="noopener">Yamaha TT-300 Record Player</a>
-                <small data-en="Modified the lid and added a record.">Úprava krytu a přidání desky.</small></li>
-                <li><b data-en="Camera">Fotoaparát</b> <a href="https://sketchfab.com/antoineallardchoquette" target="_blank" rel="noopener">Paul (antoineallardchoquette)</a>
-                <a class="source" href="https://sketchfab.com/3d-models/sony-a6100-camera-game-props-485a9d31df964df4b3ddf75c8513eead" target="_blank" rel="noopener">Sony A6100 Camera Game Props</a>
-                <small data-en="Leveled the base and adjusted the lens.">Zarovnání spodní části a úprava objektivu.</small></li>
-                <li><b data-en="Trading cards">Karty</b> <a href="https://sketchfab.com/20001341" target="_blank" rel="noopener">20001341</a>
-                <a class="source" href="https://sketchfab.com/3d-models/vintage-1st-edition-pokemon-cards-1999-1d771488885748a4a6634281f22e0948" target="_blank" rel="noopener">Vintage 1st Edition Pokémon Cards (1999)</a>
-                <small data-en="Simplified the corners of eight cards and softened the print.">Osm karet se zjednodušenými rohy a jemně změkčeným tiskem.</small></li>
-                <li><b data-en="Paper cranes">Papíroví jeřábi</b> <a href="https://sketchfab.com/ryleyburnett" target="_blank" rel="noopener">Ryley Burnett</a>
-                <a class="source" href="https://sketchfab.com/3d-models/origami-paper-crane-on-string-7ad9809af0724773afc5f5ff49614a00" target="_blank" rel="noopener">Origami Paper Crane on String</a>
-                <small data-en="Adjusted the string, paper patterns and colors.">Úprava závěsu, vzorů a barev papíru.</small></li>
-                <li><b data-en="Soda can">Plechovka</b> <a href="https://sketchfab.com/Vo_plex" target="_blank" rel="noopener">Vlaxled</a>
-                <a class="source" href="https://sketchfab.com/3d-models/soda-energy-drink-pack-low-poly-meme-props-00c7ef57a8544b9b9ba0c42fda7a47e2" target="_blank" rel="noopener">Soda &amp; Energy Drink Pack - Low Poly Meme Props</a>
-                <small data-en="Gave the Bloxy Cola can eight sides, a modified top and a pixelated label.">Bloxy Cola s osmibokým tělem, upraveným víčkem a pixelovým potiskem.</small></li>
-                <li><b data-en="Shelf figurine">Figurka na polici</b> <a href="https://sketchfab.com/ahmedeyt" target="_blank" rel="noopener">AhmedE</a>
-                <a class="source" href="https://sketchfab.com/3d-models/valorant-chibi-keychain-cf22205dbf114765bf9d4657b55d0fb8" target="_blank" rel="noopener">Valorant Chibi (Keychain)</a>
-                <small data-en="Selected Killjoy, simplified the shapes and adjusted the colors.">Výběr postavy Killjoy, zjednodušení tvarů a úprava barev.</small></li>
-                <li><b data-en="Minifigure">Minifigurka</b> <a href="https://sketchfab.com/Dr._Heinz_Doofenshmirtz" target="_blank" rel="noopener">Dr. Heinz Doofenshmirtz</a>
-                <a class="source" href="https://sketchfab.com/3d-models/lego-ninjago-cole-zx-bdd72c5fc1d9478489eb1888f6c857bc" target="_blank" rel="noopener">Lego Ninjago - Cole ZX.</a>
-                <small data-en="Reshaped the hands, shoulders and shoes, muted the colors and added pixelated details.">Nové tvary rukou, ramen a bot, tlumené barvy a pixelový potisk.</small></li>
-                <li><b data-en="Polaroids">Polaroidy</b> <a href="https://sketchfab.com/edoardogalati" target="_blank" rel="noopener">Edoardo Galati</a>
-                <a class="source" href="https://sketchfab.com/3d-models/polaroid-photo-sample-fe1d05e189dc4da197f6ba2717abe182" target="_blank" rel="noopener">Polaroid Photo Sample</a>
-                <small data-en="Added stylized versions of my own photos to five frames.">Pět rámečků se stylizovanými snímky podle vlastních fotek.</small></li>
-                <li><b data-en="PC case">Skříň počítače</b> <a href="https://sketchfab.com/GeniusPilot2016" target="_blank" rel="noopener">GeniusPilot2016</a>
-                <a class="source" href="https://skfb.ly/oLMFq" target="_blank" rel="noopener">Desktop Computer</a>
-                <small data-en="Used the case from the computer set and added a white power cable.">Ze sestavy jsem použila skříň a přidala bílý napájecí kabel.</small></li>
-                <li><b data-en="Power strip">Prodlužovačka</b> <a href="https://sketchfab.com/alsoliman905" target="_blank" rel="noopener">ChoboiAssets</a>
-                <a class="source" href="https://sketchfab.com/3d-models/european-power-strip-957f7edb60534e4589c97b46ad0db234" target="_blank" rel="noopener">european power strip</a>
-                <small data-en="Modified the surface and added a cord and four plugs.">Úprava povrchu a doplnění přívodu a čtyř zástrček.</small></li>
-                <li><b data-en="Outlet">Zásuvka</b> <a href="https://sketchfab.com/Kellot" target="_blank" rel="noopener">Kellot</a>
-                <a class="source" href="https://sketchfab.com/3d-models/outlet-762e66e4028c4ea1b6ae334f6e889a32" target="_blank" rel="noopener">outlet</a>
-                <small data-en="Adjusted the materials and connected the power strip.">Úprava materiálů a připojení prodlužovačky.</small></li>
-              </ul>
-              <h2 data-en="Other sources">Další zdroje</h2>
-              <p data-en="The desk, based on the dimensions of the UTESPELARE, and the record crate were made for this room.">Stůl podle rozměrů UTESPELARE a bedýnka s deskami vznikly přímo pro tento pokoj.</p>
-              <p><span data-en="Additional reference for the records">Další reference pro vinyly</span><br>
-                <a href="https://skfb.ly/oIZTS" target="_blank" rel="noopener">Scan of Vinyl records in box crate</a>
-                <span data-en="by Ellipsoid ·">od Ellipsoid ·</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
-              </p>
-            </div>
+            <div class="window-body" tabindex="0" role="region" aria-label="Autoři a licence" data-en-label="Credits and licenses"></div>
           </section>
         </main>
         <footer class="taskbar" aria-label="Systémová lišta" data-en-label="Taskbar">
@@ -297,7 +213,7 @@
           <button type="button" data-command="credits" aria-label="Credits" aria-controls="credits"></button>
         </div>
         <button type="button" class="leave" aria-label="Zavřít portfolio a vrátit se do pokoje" data-en-label="Close portfolio and return to the room" aria-keyshortcuts="Escape">
-          <img src="./assets/Esc.svg" width="509" height="254" alt="Esc" draggable="false"> <span data-en="to close">k zavření</span>
+          <img data-desktop-src="./assets/Esc.svg" width="509" height="254" alt="Esc" draggable="false"> <span data-en="to close">k zavření</span>
         </button>
         <div class="crt" aria-hidden="true"></div>
       </div>
@@ -312,7 +228,7 @@
     <button class="paper" type="button" aria-label="O mně" data-en-label="About me" aria-controls="about">
       <span class="interaction-label" data-en="about me">o mně</span>
     </button>
-    <div id="about">
+    <div id="about" role="region" aria-labelledby="letter-title">
       <button type="button" aria-label="Zpět ke stolu" data-en-label="Back to the desk" aria-keyshortcuts="Escape" aria-describedby="letter"></button>
       <article id="letter" aria-labelledby="letter-title" tabindex="0">
         <h1 id="letter-title" data-en="Hi, I’m Tereza!">Ahoj, já jsem Tereza!</h1>
@@ -322,6 +238,8 @@
       </article>
     </div>
     <div class="bloom" aria-hidden="true"></div>
-    <a class="credits" href="./assets/room/credits.txt?v=room-2" data-en-href="./assets/room/credits-en.txt?v=room-2" target="_blank" rel="noopener" data-en="3D artists">Autoři 3D modelů</a>
+    <nav aria-label="Autoři a licence" data-en-label="Credits and licenses">
+      <a class="credits" href="./assets/room/credits.txt?v=room-3" data-en-href="./assets/room/credits-en.txt?v=room-3" target="_blank" rel="noopener" data-en="3D artists">Autoři 3D modelů</a>
+    </nav>
   </body>
 </html>

@@ -68,9 +68,9 @@ module.exports = async function checkIcons(page, touch, reduced) {
       if (name === 'globe') assert.equal(await icon.locator('canvas').count(), 1);
       if (name === 'youtube') {
         const symbols = await icon.locator('.video-key').evaluate((key) => {
-          const animations = key.getAnimations({ subtree: true });
+          const frames = key.getAnimations({ subtree: true });
           return [0.19, 0.21, 0.69, 0.71].map((progress) => {
-            for (const a of animations) {
+            for (const a of frames) {
               a.pause();
               a.currentTime = a.effect.getTiming().duration * progress;
             }

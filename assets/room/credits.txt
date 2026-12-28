@@ -1,130 +1,132 @@
-3D pokoj • Autoři modelů a licence
+Autoři 3D modelů
 
-Všechny uvedené modely mají licenci CC BY 4.0. Pro web jsem upravila měřítko, osvětlení a optimalizovala geometrii a textury.
+Všechny uvedené modely ze Sketchfabu mají licenci CC BY 4.0. Pro web jsem upravila měřítko a osvětlení, zjednodušila geometrii a zmenšila textury.
 https://creativecommons.org/licenses/by/4.0/
 
-Pokoj — Bedroom (Empty)  ----> WIP
-Yao Zhong • https://sketchfab.com/yaoz2
+01  Pokoj — Bedroom (Empty) – WIP
+Yao Zhong · https://sketchfab.com/yaoz2
 https://sketchfab.com/3d-models/bedroom-empty-wip-56d51ffc593e4c74bc0e4f910bf23568
-Odstranění okna, nové stěny, podlaha a povrchy.
+Odstranila jsem okno a upravila stěny, podlahu i povrchové materiály.
 
-Počítač — 3d computer  - Sketchfab Weekly - 11 Mar'23
-BrushDip • https://sketchfab.com/BrushDip
+02  Počítač — 3D Computer – Sketchfab Weekly – 11 Mar ’23
+BrushDip · https://sketchfab.com/BrushDip
 https://sketchfab.com/3d-models/3d-computer-sketchfab-weekly-11-mar23-d9931a9aba7c4ea1bc12b2a59dcef16e
-Úprava barev, klávesnice, kabelů a obrazovky. Odstranění podstavce a animace.
+Změnila jsem barvy, klávesnici, kabely a obrazovku. Odstranila jsem podstavec a původní animaci.
 
-Police — Shelf
-lianhaggis • https://sketchfab.com/lianhaggis
+03  Police — Shelf
+lianhaggis · https://sketchfab.com/lianhaggis
 https://sketchfab.com/3d-models/shelf-2ace7dd7c0394448944626773a99953d
-Matný černý povrch a úprava rozměrů.
+Upravila jsem rozměry police a zvolila matný černý povrch.
 
-Myš — PS1 Style Old Mouse
-Har V Studio • https://sketchfab.com/harshvardhan.kr.dwivedi2005
+04  Myš — PS1 Style Old Mouse
+Har V Studio · https://sketchfab.com/harshvardhan.kr.dwivedi2005
 https://sketchfab.com/3d-models/ps1-style-old-mouse-4982ecb111c04ed293a441fdbf0dfc60
-Černý povrch, úprava tvaru a kabelu.
+Upravila jsem tvar myši i kabel a změnila barvu na černou.
 
-Sluchátka — Marshall Headphones
-a.aazhgirevich • https://sketchfab.com/a.aazhgirevich
+05  Sluchátka — Marshall Headphones
+a.aazhgirevich · https://sketchfab.com/a.aazhgirevich
 https://sketchfab.com/3d-models/marshall-headphones-9c1a2bfb948f4a109f75c288fd8896c9
-Nové materiály a poloha na stole.
+Změnila jsem materiály a položila sluchátka na stůl.
 
-Rámeček na šířku — Photo Frame
-PedroFlorencio (pedrohfds) • https://sketchfab.com/pedrohfds
+06  Rámeček na šířku — Photo Frame
+PedroFlorencio · https://sketchfab.com/pedrohfds
 https://sketchfab.com/3d-models/photo-frame-7c248d87fc644bcda9a061b64daea3ea
-Nový povrch a stylizovaná fotka pejska.
+Upravila jsem povrch rámečku a vložila stylizovanou fotku pejska.
 
-Rámeček na výšku — Photo Frame of Dog
-Livia Chandra • https://sketchfab.com/VeritasCH
+07  Rámeček na výšku — Photo Frame of Dog
+Livia Chandra · https://sketchfab.com/VeritasCH
 https://sketchfab.com/3d-models/photo-frame-of-dog-43ae709575004f36b6f622c5a439c998
-Nový povrch a stylizovaná fotka pejska.
+Upravila jsem povrch rámečku a vložila stylizovanou fotku pejska.
 
-Papír — Folded Wrinkled Paper
-pozo3d • https://sketchfab.com/pozo3d
+08  Papír — Folded Wrinkled Paper
+pozo3d · https://sketchfab.com/pozo3d
 https://sketchfab.com/3d-models/folded-wrinkled-paper-9a1d10ebb9a241ffa37b6f6df4adc1f0
-Nová textura s náznakem rukopisu.
+Upravila jsem texturu papíru a naznačila rukopis podle řádků skutečného textu.
 
-Věšák — Hook Rack Hanger
-Boxroom 3D • https://sketchfab.com/Boxroom_3D
+09  Věšák — Hook Rack Hanger
+Boxroom 3D · https://sketchfab.com/Boxroom_3D
 https://skfb.ly/pxxOA
-Zjednodušení pěti háčků a úprava odstínu dřeva a kovu.
+Zjednodušila jsem pět háčků a upravila odstíny dřeva a kovu.
 
-Taška — コートを解いて作ったバッグ bag made by untying a coat.
-ShadowAssetsStore • https://sketchfab.com/ShadowAssetStore
+10  Taška — コートを解いて作ったバッグ bag made by untying a coat
+ShadowAssetsStore · https://sketchfab.com/ShadowAssetStore
 https://skfb.ly/orFQU
-Úprava popruhu pro zavěšení na háček a přidání poutka na karabinu.
+Upravila jsem popruh, aby taška visela na háčku, a přidala poutko na karabinu.
 
-Lezečky — Climbing shoe: OCUN
-PolarNick239 • https://sketchfab.com/PolarNick239
+11  Lezečky — Climbing shoe: OCUN
+PolarNick239 · https://sketchfab.com/PolarNick239
 https://skfb.ly/6Xnrw
-Zrcadlení boty do páru, nová textura bez loga a doplnění poutek.
+Zrcadlením jedné boty jsem vytvořila pár, odstranila logo a přidala poutka.
 
-Karabina — Carabiner
-Nick_D1 (nickdesigner44) • https://sketchfab.com/nickdesigner44
+12  Karabina — Carabiner
+Nick_D1 · https://sketchfab.com/nickdesigner44
 https://skfb.ly/pv7NV
-Zjednodušení tvaru a úprava povrchu kovu a červené pojistky.
+Zjednodušila jsem tvar a upravila povrch kovu i červené pojistky.
 
-Stolní lampa — Retro Table Lamp
-Maxim Silkov • https://sketchfab.com/SilkovM
+13  Stolní lampa — Retro Table Lamp
+Maxim Silkov · https://sketchfab.com/SilkovM
 https://skfb.ly/oEqsp
-Krémový lak, zjednodušená geometrie, pohyblivý vypínač, kabel a osvětlení se stíny.
+Zjednodušila jsem tvar, změnila lak na krémový a přidala pohyblivý vypínač, kabel a světlo se stíny.
 
-Gramofon — Yamaha TT-300 Record Player
-AleixoAlonso • https://sketchfab.com/AleixoAlonso
+14  Gramofon — Yamaha TT-300 Record Player
+AleixoAlonso · https://sketchfab.com/AleixoAlonso
 https://sketchfab.com/3d-models/yamaha-tt-300-record-player-3577a2a1a0c24218bd5d768beccf218e
-Úprava krytu a přidání desky.
+Upravila jsem kryt a přidala desku. Rozpohybovala jsem kryt, desku i raménko.
 
-Fotoaparát — Sony A6100 Camera Game Props
-Paul (antoineallardchoquette) • https://sketchfab.com/antoineallardchoquette
+15  Fotoaparát — Sony A6100 Camera Game Props
+Paul · https://sketchfab.com/antoineallardchoquette
 https://sketchfab.com/3d-models/sony-a6100-camera-game-props-485a9d31df964df4b3ddf75c8513eead
-Zarovnání spodní části a úprava objektivu.
+Zarovnala jsem spodní část, upravila objektiv a přidala záblesk.
 
-Karty — Vintage 1st Edition Pokémon Cards (1999)
-20001341 • https://sketchfab.com/20001341
+16  Karty — Vintage 1st Edition Pokémon Cards (1999)
+20001341 · https://sketchfab.com/20001341
 https://sketchfab.com/3d-models/vintage-1st-edition-pokemon-cards-1999-1d771488885748a4a6634281f22e0948
-Osm karet se zjednodušenými rohy a jemně změkčeným tiskem.
+U osmi karet jsem zjednodušila rohy a jemně změkčila kresbu.
 
-Papíroví jeřábi — Origami Paper Crane on String
-Ryley Burnett • https://sketchfab.com/ryleyburnett
+17  Papíroví jeřábi — Origami Paper Crane on String
+Ryley Burnett · https://sketchfab.com/ryleyburnett
 https://sketchfab.com/3d-models/origami-paper-crane-on-string-7ad9809af0724773afc5f5ff49614a00
-Úprava závěsu, vzorů a barev papíru.
+Upravila jsem zavěšení jeřábů i vzory a barvy papíru.
 
-Plechovka — Soda & Energy Drink Pack - Low Poly Meme Props
-Vlaxled • https://sketchfab.com/Vo_plex
+18  Plechovka — Soda & Energy Drink Pack – Low Poly Meme Props
+Vlaxled · https://sketchfab.com/Vo_plex
 https://sketchfab.com/3d-models/soda-energy-drink-pack-low-poly-meme-props-00c7ef57a8544b9b9ba0c42fda7a47e2
-Bloxy Cola s osmibokým tělem, upraveným víčkem a pixelovým potiskem.
+Ze sady jsem vybrala plechovku Bloxy Cola. Dala jsem jí osmiboký tvar, nové víčko a pixelový potisk.
 
-Figurka na polici — Valorant Chibi (Keychain)
-AhmedE • https://sketchfab.com/ahmedeyt
+19  Figurka na polici — Valorant Chibi (Keychain)
+AhmedE · https://sketchfab.com/ahmedeyt
 https://sketchfab.com/3d-models/valorant-chibi-keychain-cf22205dbf114765bf9d4657b55d0fb8
-Výběr postavy Killjoy, zjednodušení tvarů a úprava barev.
+Vybrala jsem postavu Killjoy, zjednodušila její tvary a upravila barvy.
 
-Minifigurka — Lego Ninjago - Cole ZX.
-Dr. Heinz Doofenshmirtz • https://sketchfab.com/Dr._Heinz_Doofenshmirtz
+20  Minifigurka — Lego Ninjago – Cole ZX
+Dr. Heinz Doofenshmirtz · https://sketchfab.com/Dr._Heinz_Doofenshmirtz
 https://sketchfab.com/3d-models/lego-ninjago-cole-zx-bdd72c5fc1d9478489eb1888f6c857bc
-Nové tvary rukou, ramen a bot, tlumené barvy a pixelový potisk.
+Upravila jsem tvar rukou, ramen a bot, ztlumila barvy a přidala pixelový potisk.
 
-Polaroidy — Polaroid Photo Sample
-Edoardo Galati • https://sketchfab.com/edoardogalati
+21  Polaroidy — Polaroid Photo Sample
+Edoardo Galati · https://sketchfab.com/edoardogalati
 https://sketchfab.com/3d-models/polaroid-photo-sample-fe1d05e189dc4da197f6ba2717abe182
-Pět rámečků se stylizovanými snímky podle vlastních fotek.
+Do pěti rámečků jsem vložila stylizované verze vlastních fotek.
 
-Skříň počítače — Desktop Computer
-GeniusPilot2016 • https://sketchfab.com/GeniusPilot2016
+22  Skříň počítače — Desktop Computer
+GeniusPilot2016 · https://sketchfab.com/GeniusPilot2016
 https://skfb.ly/oLMFq
 Ze sestavy jsem použila skříň a přidala bílý napájecí kabel.
 
-Prodlužovačka — european power strip
-ChoboiAssets • https://sketchfab.com/alsoliman905
+23  Prodlužovačka — European Power Strip
+ChoboiAssets · https://sketchfab.com/alsoliman905
 https://sketchfab.com/3d-models/european-power-strip-957f7edb60534e4589c97b46ad0db234
-Úprava povrchu a doplnění přívodu a čtyř zástrček.
+Upravila jsem povrch a přidala přívodní kabel a čtyři zástrčky.
 
-Zásuvka — outlet
-Kellot • https://sketchfab.com/Kellot
+24  Zásuvka — Outlet
+Kellot · https://sketchfab.com/Kellot
 https://sketchfab.com/3d-models/outlet-762e66e4028c4ea1b6ae334f6e889a32
-Úprava materiálů a připojení prodlužovačky.
+Upravila jsem materiály a připojila prodlužovačku.
 
-Stůl podle rozměrů UTESPELARE a bedýnka s deskami vznikly přímo pro tento pokoj.
+Další zdroje
 
-Další reference pro vinyly • Scan of Vinyl records in box crate
-Ellipsoid • https://skfb.ly/oIZTS
-CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Stůl podle rozměrů modelu UTESPELARE a bedýnka s deskami vznikly přímo pro tento pokoj.
+
+Předloha pro bedýnku s deskami — Scan of Vinyl Records in Box Crate
+Ellipsoid · https://skfb.ly/oIZTS
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/

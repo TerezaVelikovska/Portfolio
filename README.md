@@ -29,6 +29,8 @@ Přes Esc nebo tlačítko vpravo nahoře se vrátíš ke stolu. Monitor zůstane
 a dál ukazuje stejnou plochu včetně otevřených oken. Stav se resetuje po načtení stránky.
 
 Kliknutím na papír **O mně** si přečteš krátké představení v jazyce vybraném v pokoji.
+Z dálky vidíš náčrt těchto řádků. `js/paper.js` získá jejich polohu a délku přímo
+z textu v `#letter` a při změně jazyka či velikosti okna náčrt překreslí.
 Dalším kliknutím nebo přes Esc se vrátíš ke stolu. Na úzkém mobilním displeji
 lze tažením po volném místě prohlédnout i obě strany stolu.
 
@@ -51,10 +53,16 @@ i obě fotky pejska vedle lampy (64 × 36 a 44 × 64 pixelů). Původní fotogra
 v repozitáři nejsou.
 Bez WebGL 2 nebo podpory dekomprese se podle stavu vypínače prolínají
 snímky stejné scény `desk.webp` a `desk-lit.webp`.
-Kamera a promítnutí plochy
-jsou v `js/room.js`, vykreslení v `js/room-renderer.js` a shadery v `js/room-shaders.js`.
-Na popisky interaktivních
-objektů použij třídu `.interaction-label` s písmem Tereza Hand z autorského rukopisu.
+
+Pohyb a ovládání pokoje řídí `js/room.js`. Projekci plochy i polohu tlačítek
+počítá `js/room-camera.js`. V prohlížečích s podporou OffscreenCanvas vykresluje
+pokoj samostatné vlákno `js/room-worker.js`. Modul `js/room-display.js` předává
+prohlížeči hotový snímek spolu s odpovídajícími ovládacími prvky. Během kreslení
+uchovává jen nejnovější požadovanou polohu kamery. Pokud prohlížeč vykreslování
+ve vlákně nepodporuje, použije stejný WebGL kód na hlavním vlákně.
+Obě cesty sdílejí `js/room-renderer.js` a `js/room-shaders.js`.
+
+Na popisky interaktivních objektů použij třídu `.interaction-label` s písmem Tereza Hand z autorského rukopisu.
 
 ## Ovládání
 
@@ -112,6 +120,7 @@ pod telefonem na třetí straně si projdeš celý úvod. Na čtvrté straně na
 Položky zůstávají jen v paměti do zavření projektu. Formulář nic neodesílá.
 
 Webovou ukázku podle původní aplikace pro Android řídí `js/travel-diary.js`.
+Výchozí seznamy, ilustrace a rozvržení obsahuje `js/diary-views.js`.
 Modul, styly a animace se načítají až při otevření projektu. Ilustrace, ikony,
 úvodní animaci převedenou z Lottie do SVG a písmo Manrope s licencí najdeš
 v `assets/school/cestovni-denicek/`. APK a zdroje pro Android se nepublikují.
@@ -132,7 +141,8 @@ při procházení projektu.
 ### Classic Fitness
 
 Pro další manuál přidej kartu do `.project-grid` v `index.html` a pod stejným
-klíčem jako `data-project` doplň seznam stran do `projects` v `js/gallery.js`.
+klíčem jako `data-project` doplň seznam stran do `projects` v `js/projects.js`.
+Čtečku obsluhuje `js/gallery.js`, její posuvník `js/gallery-scrollbar.js`.
 Složka `assets/graphics/<klíč>/` obsahuje náhled `cover.webp` a číslované
 strany od 01. Pole `photos` a `videos` určují čísla AVIF a MP4, zbytek je SVG.
 Při přečíslování stran zvyš `revision`, aby prohlížeč načetl správné soubory.
@@ -194,7 +204,7 @@ v `assets/player.svg`. Rozložení přehrávače uprav v `css/player.css`.
   do cest. Pohyblivé skupiny mají vlastní třídy. Jedna jednotka v SVG odpovídá
   jednomu políčku kresby. Bod uchycení se nastavuje přes `transform-origin`.
 - `js/desktop-icons.js` vkládá SVG do stránky, obsluhuje vstupy a vrací kresby
-  do klidové polohy pomocí Web Animations API. Funkce `enableIconDrag` zajišťuje
+  do klidové polohy pomocí Web Animations API. Funkce `enableIconDrag` v `js/icon-drag.js` zajišťuje
   tažení ikon a odděluje ho od kliknutí. Glóbus používá dvojici polokoulí
   vedle sebe v jednom bezeztrátovém PNG. Vlevo je původní mapa po odstranění
   průhledných okrajů, vpravo dokreslená odvrácená strana. Canvas přepočítává
@@ -229,7 +239,8 @@ pouští testy v Chromiu, Firefoxu a WebKitu bez publikování. Nastavení je
 v `.github/workflows/pages.yml`.
 
 Skript `tools/build.mjs` zkopíruje obrázky a další soubory z `assets/`,
-spojí moduly od `js/main.js` a styly od `css/main.css` a upraví cesty v kopii
+vynechá nepoužité ikony, sestaví `js/main.js`, `js/room-worker.js` a styly
+a upraví cesty v kopii
 `index.html`. Názvy balíčků závisí na jejich obsahu. Úpravy dělej ve zdrojových
 souborech, složku `_site/` do Gitu nepřidávej.
 
@@ -251,7 +262,9 @@ Playwright stáhneš např. přes `node node_modules/playwright-core/cli.js inst
 ## Geometrie pokoje
 
 `js/room-geometry.js` rozbaluje data do původního pořadí bajtů před předáním
-do WebGL. Kontrola ověří, že opakované zabalení a rozbalení je bezeztrátové.
+do WebGL. Při sestavení se v kopii pro web seřadí vrcholy podle prvního
+použití. Původní soubor zůstává beze změny. Kontrola porovná u každého
+trojúhelníku všechny atributy každého vrcholu a ověří bezeztrátové rozbalení.
 
 ```sh
 node tools/room-geometry.mjs
@@ -260,6 +273,9 @@ node tools/room-geometry.mjs pack raw.bin assets/room/room.bin
 ```
 
 ## Autoři 3D modelů
+
+Oba jazyky uprav v `js/credits-data.js`. Příkaz `npm run credits` vytvoří oba
+textové seznamy. Při `npm run build` se zkontroluje, že jsou aktuální.
 
 [Autoři, zdroje a popis úprav](assets/room/credits.txt) jsou dostupní i na ploše přes
 **Start → Credits**. Použité modely ze Sketchfabu mají licenci

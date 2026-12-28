@@ -1,15 +1,23 @@
 import { decodeRoomGeometry } from './room-geometry.js';
-import { keyAt } from './room-props.js';
+import { keyAt } from './keycaps.js';
 import { vertex, fragment } from './room-shaders.js';
 
+const asset = (file) => new URL('../assets/room/' + file, import.meta.url);
+
 async function loadGeometry() {
-  const response = await fetch('./assets/room/room.bin?v=room-2');
+  const response = await fetch(asset('room.bin?v=room-3'));
   if (!response.ok) throw new Error('Missing room geometry');
   const raw = response.body.pipeThrough(new DecompressionStream('gzip'));
   return decodeRoomGeometry(await new Response(raw).arrayBuffer());
 }
 
-async function image(url) {
+async function image(name) {
+  const url = asset(name);
+  if (self.createImageBitmap) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Missing room texture: ' + name);
+    return createImageBitmap(await response.blob(), { premultiplyAlpha: 'none' });
+  }
   const img = new Image();
   img.src = url;
   await img.decode();
@@ -34,7 +42,11 @@ async function linkProgram(gl) {
   gl.linkProgram(program);
   while (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
     if (gl.isContextLost()) throw new Error('WebGL context lost');
-    await new Promise(requestAnimationFrame);
+    if (self.requestAnimationFrame) await new Promise(requestAnimationFrame);
+    else
+      await new Promise((resolve) => {
+        setTimeout(resolve, 16);
+      });
   }
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     const errors = gl.getAttachedShaders(program)?.map((shader) => gl.getShaderInfoLog(shader)) ?? [];
@@ -54,13 +66,13 @@ export async function createRoomRenderer(canvas) {
   });
   if (!gl) throw new Error('WebGL 2 unavailable');
 
-  if (!window.DecompressionStream) throw new Error('Native decompression unavailable');
+  if (!self.DecompressionStream) throw new Error('Native decompression unavailable');
   const [geometry, surfaces, light, lampMap, gear, program] = await Promise.all([
     loadGeometry(),
-    image('./assets/room/surfaces.webp?v=puppy-1'),
-    image('./assets/room/light.webp?v=room-2'),
-    image('./assets/room/lamp.webp?v=shelf-1'),
-    image('./assets/room/gear.webp?v=studio-1'),
+    image('surfaces.webp?v=puppy-1'),
+    image('light.webp?v=room-2'),
+    image('lamp.webp?v=shelf-1'),
+    image('gear.webp?v=studio-1'),
     linkProgram(gl),
   ]);
   gl.useProgram(program);
@@ -114,7 +126,10 @@ export async function createRoomRenderer(canvas) {
   function texture(slot, name, img, sampling) {
     gl.activeTexture(gl.TEXTURE0 + slot);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    if (img) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      img.close?.();
+    }
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, sampling);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, sampling);
     gl.uniform1i(uniform(name), slot);
@@ -123,9 +138,14 @@ export async function createRoomRenderer(canvas) {
   texture(1, 'light', light, gl.LINEAR);
   texture(2, 'lampMap', lampMap, gl.LINEAR);
   texture(3, 'gear', gear, gl.NEAREST);
+  texture(4, 'handwriting', null, gl.LINEAR);
 
-  return (view, strength, width, height, props) => {
-    const scale = Math.min(devicePixelRatio, 1440 / width, 1080 / height);
+  return ({ view, strength, width, height, props, dpr, ink }) => {
+    if (ink) {
+      gl.activeTexture(gl.TEXTURE4);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ink);
+    }
+    const scale = Math.min(dpr, 1440 / width, 1080 / height);
     const w = Math.round(width * scale),
       h = Math.round(height * scale);
     if (canvas.width !== w || canvas.height !== h) {

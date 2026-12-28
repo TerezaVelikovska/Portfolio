@@ -1,7 +1,6 @@
 import { setupIcons } from './desktop-icons.js';
 import { setupGalleries } from './gallery.js';
 import { reducedMotion } from './motion.js';
-import { setupPlayer } from './player.js';
 import { setupSound } from './sound.js';
 import { setupStartMenu } from './start.js';
 import { WindowManager } from './window-manager.js';
@@ -15,8 +14,11 @@ export function setupDesktop() {
   );
 
   // Only create the Video shortcut when a recording is available.
-  const player = document.getElementById('video');
+  const slot = document.getElementById('video-template');
+  const player = slot.content.querySelector('#video');
+  let playerReady;
   if (player.querySelector('video[src]:not([src=""]), video source[src]:not([src=""])')) {
+    slot.replaceWith(player);
     const welcome = document.querySelector('.shortcut[aria-controls="welcome"]');
     welcome.insertAdjacentHTML(
       'beforebegin',
@@ -25,7 +27,7 @@ export function setupDesktop() {
         <span class="caption">Video</span>
       </button>`
     );
-    setupPlayer(player);
+    playerReady = import('./player.js').then(({ setupPlayer }) => setupPlayer(player));
   }
 
   for (const shortcut of document.querySelectorAll('.shortcut[aria-controls]')) {
@@ -44,11 +46,15 @@ export function setupDesktop() {
   function prepareDesktop() {
     if (desktopReady) return desktopReady;
     setupSound(screenElement);
+    const images = screenElement.querySelectorAll('img[data-desktop-src]');
+    for (const img of images) img.src = img.dataset.desktopSrc;
     const wallpaper = screenElement.querySelector('.wallpaper');
     wallpaper.src = wallpaper.dataset.src;
     desktopReady = Promise.allSettled([
+      playerReady,
       setupIcons(),
       wallpaper.decode(),
+      ...Array.from(images, (img) => img.decode()),
       document.fonts.load('30px "World Pixel"', 'Hello world!'),
       document.fonts.load('600 18px "Pixelify Sans"', 'Školní projekty'),
     ]);

@@ -3,17 +3,53 @@
 // With no arguments, verify the shipped geometry through the browser decoder.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { decodeRoomGeometry } from '../js/room-geometry.js';
 
 const decode = (data) => Buffer.from(decodeRoomGeometry(Uint8Array.from(data).buffer));
 
+const stride = 20;
+const header = 8;
+
+// The Blender export sorts vertices by position. In the production copy,
+// number them in first-use order so neighboring triangles have small index
+// deltas. Keep the index stream in draw order and copy every attribute intact.
+export function optimizeGeometry(file) {
+  const raw = decode(gunzipSync(file));
+  const vertices = raw.readUInt32LE(0);
+  const offset = header + vertices * stride;
+  const reordered = Buffer.from(raw);
+  const remap = new Int32Array(vertices).fill(-1);
+  let next = 0;
+  function place(index) {
+    if (remap[index] < 0) {
+      const start = header + stride * index;
+      raw.copy(reordered, header + stride * next, start, start + stride);
+      remap[index] = next++;
+    }
+    return remap[index];
+  }
+  for (let at = offset; at < raw.length; at += 2) {
+    reordered.writeUInt16LE(place(raw.readUInt16LE(at)), at);
+  }
+  for (let index = 0; index < vertices; index++) place(index);
+
+  const packed = gzipSync(encode(reordered), { level: 9 });
+  const result = decode(gunzipSync(packed));
+  assert(reordered.equals(result), 'Geometry round trip failed');
+  for (let at = offset; at < raw.length; at += 2) {
+    const from = header + raw.readUInt16LE(at) * stride;
+    const to = header + result.readUInt16LE(at) * stride;
+    assert.equal(raw.compare(result, to, to + stride, from, from + stride), 0, 'Triangle changed');
+  }
+  return packed.length < file.length ? packed : file;
+}
+
 function encode(raw) {
   const vertices = raw.readUInt32LE(0);
   const count = raw.readUInt32LE(4);
-  const stride = 20;
-  const offset = 8 + vertices * stride;
+  const offset = header + vertices * stride;
   assert(vertices <= 65536 && raw.length === offset + count * 2, 'Expected raw Blender export');
   const data = Buffer.alloc(raw.length + 4);
   data.write('RMG1');
@@ -48,17 +84,19 @@ function encode(raw) {
   return data;
 }
 
-const [
-  mode = 'test',
-  input = fileURLToPath(new URL('../assets/room/room.bin', import.meta.url)),
-  output,
-] = process.argv.slice(2);
-assert(['pack', 'unpack', 'test'].includes(mode));
-const file = fs.readFileSync(input);
-const raw = mode === 'pack' ? file : decode(gunzipSync(file));
-const encoded = encode(raw);
-const packed = gzipSync(encoded, { level: 9 });
-assert(raw.equals(decode(gunzipSync(packed))), 'Geometry round trip failed');
-if (mode === 'test') assert(encoded.equals(gunzipSync(file)), 'Unexpected encoded data');
-if (mode !== 'test') fs.writeFileSync(output, mode === 'pack' ? packed : raw);
-console.log('Lossless round trip:', raw.length, 'raw bytes,', packed.length, 'packed bytes');
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [
+    mode = 'test',
+    input = fileURLToPath(new URL('../assets/room/room.bin', import.meta.url)),
+    output,
+  ] = process.argv.slice(2);
+  assert(['pack', 'unpack', 'test'].includes(mode));
+  const file = fs.readFileSync(input);
+  const raw = mode === 'pack' ? file : decode(gunzipSync(file));
+  const encoded = encode(raw);
+  const packed = gzipSync(encoded, { level: 9 });
+  assert(raw.equals(decode(gunzipSync(packed))), 'Geometry round trip failed');
+  if (mode === 'test') assert(encoded.equals(gunzipSync(file)), 'Unexpected encoded data');
+  if (mode !== 'test') fs.writeFileSync(output, mode === 'pack' ? packed : raw);
+  console.log('Lossless round trip:', raw.length, 'raw bytes,', packed.length, 'packed bytes');
+}

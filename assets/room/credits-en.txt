@@ -1,130 +1,132 @@
-3D room • Model credits and licenses
+3D artists
 
-All listed models are licensed under CC BY 4.0. I adjusted their scale and lighting and optimized the geometry and textures for the web.
+All listed Sketchfab models are licensed under CC BY 4.0. I adjusted their scale and lighting, simplified the geometry and reduced texture sizes for the web.
 https://creativecommons.org/licenses/by/4.0/
 
-Room — Bedroom (Empty)  ----> WIP
-Yao Zhong • https://sketchfab.com/yaoz2
+01  Room — Bedroom (Empty) – WIP
+Yao Zhong · https://sketchfab.com/yaoz2
 https://sketchfab.com/3d-models/bedroom-empty-wip-56d51ffc593e4c74bc0e4f910bf23568
-Removed the window and replaced the walls, floor and surface finishes.
+I removed the window and reworked the walls, floor and surface finishes.
 
-Computer — 3d computer  - Sketchfab Weekly - 11 Mar'23
-BrushDip • https://sketchfab.com/BrushDip
+02  Computer — 3D Computer – Sketchfab Weekly – 11 Mar ’23
+BrushDip · https://sketchfab.com/BrushDip
 https://sketchfab.com/3d-models/3d-computer-sketchfab-weekly-11-mar23-d9931a9aba7c4ea1bc12b2a59dcef16e
-Changed the colors, keyboard, cables and display. Removed the stand and animation.
+I changed the colors, keyboard, cables and screen. I removed the stand and the original animation.
 
-Shelf — Shelf
-lianhaggis • https://sketchfab.com/lianhaggis
+03  Shelf — Shelf
+lianhaggis · https://sketchfab.com/lianhaggis
 https://sketchfab.com/3d-models/shelf-2ace7dd7c0394448944626773a99953d
-Resized the shelf and gave it a matte black finish.
+I resized the shelf and gave it a matte black finish.
 
-Mouse — PS1 Style Old Mouse
-Har V Studio • https://sketchfab.com/harshvardhan.kr.dwivedi2005
+04  Mouse — PS1 Style Old Mouse
+Har V Studio · https://sketchfab.com/harshvardhan.kr.dwivedi2005
 https://sketchfab.com/3d-models/ps1-style-old-mouse-4982ecb111c04ed293a441fdbf0dfc60
-Adjusted the shape and cable and added a black finish.
+I reshaped the mouse and its cable and gave the mouse a black finish.
 
-Headphones — Marshall Headphones
-a.aazhgirevich • https://sketchfab.com/a.aazhgirevich
+05  Headphones — Marshall Headphones
+a.aazhgirevich · https://sketchfab.com/a.aazhgirevich
 https://sketchfab.com/3d-models/marshall-headphones-9c1a2bfb948f4a109f75c288fd8896c9
-Changed the materials and placed the headphones on the desk.
+I changed the materials and positioned the headphones on the desk.
 
-Landscape frame — Photo Frame
-PedroFlorencio (pedrohfds) • https://sketchfab.com/pedrohfds
+06  Landscape frame — Photo Frame
+PedroFlorencio · https://sketchfab.com/pedrohfds
 https://sketchfab.com/3d-models/photo-frame-7c248d87fc644bcda9a061b64daea3ea
-Updated the finish and added a stylized photo of my dog.
+I changed the frame’s finish and added a stylized photo of my dog.
 
-Portrait frame — Photo Frame of Dog
-Livia Chandra • https://sketchfab.com/VeritasCH
+07  Portrait frame — Photo Frame of Dog
+Livia Chandra · https://sketchfab.com/VeritasCH
 https://sketchfab.com/3d-models/photo-frame-of-dog-43ae709575004f36b6f622c5a439c998
-Updated the finish and added a stylized photo of my dog.
+I changed the frame’s finish and added a stylized photo of my dog.
 
-Paper — Folded Wrinkled Paper
-pozo3d • https://sketchfab.com/pozo3d
+08  Paper — Folded Wrinkled Paper
+pozo3d · https://sketchfab.com/pozo3d
 https://sketchfab.com/3d-models/folded-wrinkled-paper-9a1d10ebb9a241ffa37b6f6df4adc1f0
-Added a new texture with a hint of handwriting.
+I reworked the paper texture and sketched the handwriting to match the lines of the letter.
 
-Coat rack — Hook Rack Hanger
-Boxroom 3D • https://sketchfab.com/Boxroom_3D
+09  Coat rack — Hook Rack Hanger
+Boxroom 3D · https://sketchfab.com/Boxroom_3D
 https://skfb.ly/pxxOA
-Simplified the five hooks and adjusted the wood and metal tones.
+I simplified the five hooks and adjusted the wood and metal tones.
 
-Bag — コートを解いて作ったバッグ bag made by untying a coat.
-ShadowAssetsStore • https://sketchfab.com/ShadowAssetStore
+10  Bag — コートを解いて作ったバッグ bag made by untying a coat
+ShadowAssetsStore · https://sketchfab.com/ShadowAssetStore
 https://skfb.ly/orFQU
-Adjusted the strap to hang from the hook and added a loop for the carabiner.
+I adjusted the strap to hang the bag from a hook and added a loop for the carabiner.
 
-Climbing shoes — Climbing shoe: OCUN
-PolarNick239 • https://sketchfab.com/PolarNick239
+11  Climbing shoes — Climbing shoe: OCUN
+PolarNick239 · https://sketchfab.com/PolarNick239
 https://skfb.ly/6Xnrw
-Mirrored the shoe to make a pair, removed the logo from the new texture and added pull tabs.
+I mirrored one shoe to make a pair, removed the logo and added heel loops.
 
-Carabiner — Carabiner
-Nick_D1 (nickdesigner44) • https://sketchfab.com/nickdesigner44
+12  Carabiner — Carabiner
+Nick_D1 · https://sketchfab.com/nickdesigner44
 https://skfb.ly/pv7NV
-Simplified the shape and adjusted the finish of the metal and red locking sleeve.
+I simplified the shape and adjusted the finishes on the metal and the red lock.
 
-Desk lamp — Retro Table Lamp
-Maxim Silkov • https://sketchfab.com/SilkovM
+13  Desk lamp — Retro Table Lamp
+Maxim Silkov · https://sketchfab.com/SilkovM
 https://skfb.ly/oEqsp
-Added a cream finish, simplified the geometry and added a working switch, a cord and lighting with shadows.
+I simplified the shape, changed the finish to cream and added a working switch, a cord and light that casts shadows.
 
-Turntable — Yamaha TT-300 Record Player
-AleixoAlonso • https://sketchfab.com/AleixoAlonso
+14  Turntable — Yamaha TT-300 Record Player
+AleixoAlonso · https://sketchfab.com/AleixoAlonso
 https://sketchfab.com/3d-models/yamaha-tt-300-record-player-3577a2a1a0c24218bd5d768beccf218e
-Modified the lid and added a record.
+I modified the lid, added a record and animated the lid, record and tonearm.
 
-Camera — Sony A6100 Camera Game Props
-Paul (antoineallardchoquette) • https://sketchfab.com/antoineallardchoquette
+15  Camera — Sony A6100 Camera Game Props
+Paul · https://sketchfab.com/antoineallardchoquette
 https://sketchfab.com/3d-models/sony-a6100-camera-game-props-485a9d31df964df4b3ddf75c8513eead
-Leveled the base and adjusted the lens.
+I leveled the base, adjusted the lens and added a flash effect.
 
-Trading cards — Vintage 1st Edition Pokémon Cards (1999)
-20001341 • https://sketchfab.com/20001341
+16  Trading cards — Vintage 1st Edition Pokémon Cards (1999)
+20001341 · https://sketchfab.com/20001341
 https://sketchfab.com/3d-models/vintage-1st-edition-pokemon-cards-1999-1d771488885748a4a6634281f22e0948
-Simplified the corners of eight cards and softened the print.
+I simplified the corners and softened the artwork on eight cards.
 
-Paper cranes — Origami Paper Crane on String
-Ryley Burnett • https://sketchfab.com/ryleyburnett
+17  Paper cranes — Origami Paper Crane on String
+Ryley Burnett · https://sketchfab.com/ryleyburnett
 https://sketchfab.com/3d-models/origami-paper-crane-on-string-7ad9809af0724773afc5f5ff49614a00
-Adjusted the string, paper patterns and colors.
+I adjusted the hanging string and changed the paper patterns and colors.
 
-Soda can — Soda & Energy Drink Pack - Low Poly Meme Props
-Vlaxled • https://sketchfab.com/Vo_plex
+18  Soda can — Soda & Energy Drink Pack – Low Poly Meme Props
+Vlaxled · https://sketchfab.com/Vo_plex
 https://sketchfab.com/3d-models/soda-energy-drink-pack-low-poly-meme-props-00c7ef57a8544b9b9ba0c42fda7a47e2
-Gave the Bloxy Cola can eight sides, a modified top and a pixelated label.
+I selected the Bloxy Cola can and gave it an eight-sided body, a new lid and a pixelated label.
 
-Shelf figurine — Valorant Chibi (Keychain)
-AhmedE • https://sketchfab.com/ahmedeyt
+19  Shelf figurine — Valorant Chibi (Keychain)
+AhmedE · https://sketchfab.com/ahmedeyt
 https://sketchfab.com/3d-models/valorant-chibi-keychain-cf22205dbf114765bf9d4657b55d0fb8
-Selected Killjoy, simplified the shapes and adjusted the colors.
+I selected Killjoy, simplified the shapes and adjusted the colors.
 
-Minifigure — Lego Ninjago - Cole ZX.
-Dr. Heinz Doofenshmirtz • https://sketchfab.com/Dr._Heinz_Doofenshmirtz
+20  Minifigure — Lego Ninjago – Cole ZX
+Dr. Heinz Doofenshmirtz · https://sketchfab.com/Dr._Heinz_Doofenshmirtz
 https://sketchfab.com/3d-models/lego-ninjago-cole-zx-bdd72c5fc1d9478489eb1888f6c857bc
-Reshaped the hands, shoulders and shoes, muted the colors and added pixelated details.
+I reshaped the hands, shoulders and shoes, muted the colors and added pixelated details.
 
-Polaroids — Polaroid Photo Sample
-Edoardo Galati • https://sketchfab.com/edoardogalati
+21  Polaroids — Polaroid Photo Sample
+Edoardo Galati · https://sketchfab.com/edoardogalati
 https://sketchfab.com/3d-models/polaroid-photo-sample-fe1d05e189dc4da197f6ba2717abe182
-Added stylized versions of my own photos to five frames.
+I filled five frames with stylized versions of my own photos.
 
-PC case — Desktop Computer
-GeniusPilot2016 • https://sketchfab.com/GeniusPilot2016
+22  PC case — Desktop Computer
+GeniusPilot2016 · https://sketchfab.com/GeniusPilot2016
 https://skfb.ly/oLMFq
-Used the case from the computer set and added a white power cable.
+I used the case from the computer set and added a white power cable.
 
-Power strip — european power strip
-ChoboiAssets • https://sketchfab.com/alsoliman905
+23  Power strip — European Power Strip
+ChoboiAssets · https://sketchfab.com/alsoliman905
 https://sketchfab.com/3d-models/european-power-strip-957f7edb60534e4589c97b46ad0db234
-Modified the surface and added a cord and four plugs.
+I changed the finish and added a power cord and four plugs.
 
-Outlet — outlet
-Kellot • https://sketchfab.com/Kellot
+24  Outlet — Outlet
+Kellot · https://sketchfab.com/Kellot
 https://sketchfab.com/3d-models/outlet-762e66e4028c4ea1b6ae334f6e889a32
-Adjusted the materials and connected the power strip.
+I adjusted the materials and connected the power strip.
+
+Other sources
 
 The desk, based on the dimensions of the UTESPELARE, and the record crate were made for this room.
 
-Additional reference for the records • Scan of Vinyl records in box crate
-Ellipsoid • https://skfb.ly/oIZTS
-CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Record crate reference — Scan of Vinyl Records in Box Crate
+Ellipsoid · https://skfb.ly/oIZTS
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/

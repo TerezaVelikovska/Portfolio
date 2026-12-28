@@ -4,7 +4,8 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node tools/build.mjs",
+    "build": "node tools/credits.mjs && node tools/build.mjs",
+    "credits": "node tools/credits.mjs --write",
     "test": "node tools/room-geometry.mjs && node tests/desktop.cjs",
     "test:mobile": "node tests/mobile.cjs",
     "format": "prettier --write js css tools tests",

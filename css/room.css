@@ -504,6 +504,20 @@ body:not([data-view='room']) .credits {
   cursor: var(--room-cursor);
   color: #fff;
 }
+/* The fallback uses the same strokes as the 3D paper texture. */
+.paper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.81;
+  pointer-events: none;
+}
+.rendering .paper canvas,
+body:not([data-view='room']) .paper canvas {
+  display: none;
+}
 .paper .interaction-label {
   opacity: 0;
   font-size: 50px;
@@ -541,14 +555,16 @@ body[data-view='room'] .paper:is(:hover, :focus-visible, :active) .interaction-l
 }
 
 #about {
-  display: none;
+  /* The sketch needs the real lines even before the paper opens. */
+  display: grid;
+  place-items: center;
+  visibility: hidden;
   position: absolute;
   inset: 0;
   cursor: var(--room-cursor);
 }
 body[data-view='paper'] #about {
-  display: grid;
-  place-items: center;
+  visibility: visible;
 }
 #about button {
   position: absolute;
@@ -585,7 +601,7 @@ body[data-view='paper'] #about {
   margin: 0.88em 0 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #letter {
+  body[data-view='paper'] #letter {
     animation: reveal-letter 160ms ease-out;
   }
 }
