@@ -239,6 +239,20 @@ async function check(browser, width, height) {
   assert.doesNotMatch(await res.text(), /data-icon="youtube"|aria-controls="video"/);
   assert(await page.locator('.screen').isHidden());
   assert(await monitor.isVisible());
+  const intro = page.locator('.room-intro');
+  const instruction = intro.locator('.intro-instruction');
+  assert(await intro.isVisible());
+  assert.match(await instruction.innerText(), touch ? /klepnutím/ : /kliknutím/);
+  const note = await instruction.boundingBox();
+  assert(
+    note.x >= 0 && note.x + note.width <= width && note.y + note.height < (await monitor.boundingBox()).y
+  );
+  assert.equal(
+    await intro
+      .locator('.intro-arrow:visible')
+      .evaluate((arrow) => getComputedStyle(arrow).animationName),
+    width === 360 ? 'none' : 'point-to-screen'
+  );
   const hints = () =>
     page
       .locator('.monitor, .paper')
@@ -343,6 +357,7 @@ async function check(browser, width, height) {
     assert(await page.evaluate(() => document.fonts.check('55px "Tereza Hand"')));
   }
   await ready();
+  assert(await intro.isHidden());
   assert(
     await page.evaluate(
       () =>
@@ -401,6 +416,7 @@ async function check(browser, width, height) {
   if (touch) await action(page.locator('.leave'));
   else await page.keyboard.press('Escape');
   await page.waitForSelector('[data-view="room"].ready .monitor', { timeout: 15000 });
+  assert(await intro.isHidden(), 'Intro should not return after leaving the desktop');
   assert.deepEqual(await hints(), [false, !paperFirst]);
   assert(await page.locator('.projection[inert]').isVisible());
   assert(await win.isVisible());

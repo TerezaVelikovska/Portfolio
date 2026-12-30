@@ -15,6 +15,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
   const note = document.querySelector('#about');
   const letter = document.querySelector('#letter');
   const enter = document.querySelector('.monitor');
+  const intro = document.querySelector('.room-intro');
   const exit = document.querySelector('.leave');
   const surface = document.querySelector('.projection');
   const bloom = document.querySelector('.bloom');
@@ -82,6 +83,9 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
     if (behind) return;
     const box = camera.transform(347, 227, 0);
     enter.style.transform = box;
+    if (body.classList.contains('intro-active')) {
+      intro.style.setProperty('--monitor-top', camera.monitorTop + 'px');
+    }
     bloom.style.transform = box;
     bloom.style.opacity = lit ? 1 - smooth((zoom - 0.5) * 2) : 0;
     const fit = inspecting ? 0 : smooth((zoom - 0.93) / 0.07);
@@ -138,6 +142,16 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
     frame = requestAnimationFrame(tick);
   }
 
+  // The guide never intercepts the first action or comes back on leaving the desktop.
+  function dismissIntro() {
+    body.classList.remove('intro-active');
+    body.removeEventListener('click', firstClick, true);
+  }
+  function firstClick(event) {
+    if (!event.target.closest('.language-switch')) dismissIntro();
+  }
+  body.addEventListener('click', firstClick, true);
+
   let keyboard = false;
   function travel(to, byKey) {
     if (to === target) return;
@@ -175,6 +189,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
   });
   exit.addEventListener('click', () => travel(0));
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && body.classList.contains('intro-active')) dismissIntro();
     if (e.key === 'Escape' && !e.defaultPrevented && target && !body.hasAttribute('data-switching')) {
       e.preventDefault();
       travel(0);
@@ -191,7 +206,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
       if (body.dataset.view !== 'room' || e.pointerType === 'touch') return;
       enter.removeAttribute('data-resting');
       if ([enter, paper].includes(document.activeElement)) document.activeElement.blur();
-      if (reduced.matches) return;
+      if (reduced.matches || body.classList.contains('intro-active')) return;
       panX = edge((2 * e.clientX) / width - 1);
       panY = edge((2 * e.clientY) / height - 1);
       if (x !== panX || y !== panY) wake();
@@ -222,6 +237,7 @@ export function setupRoom({ prepareDesktop, startDesktop, screenElement }) {
     if (!drag.moved) {
       if (Math.abs(drag.start - e.clientX) < 8) return;
       drag.moved = true;
+      dismissIntro();
       body.setPointerCapture(e.pointerId);
     }
     const dx = (drag.start - e.clientX) / (0.32 * width);

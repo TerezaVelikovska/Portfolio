@@ -79,7 +79,7 @@
     </noscript>
     <script type="module" src="./js/main.js"></script>
   </head>
-  <body data-view="room">
+  <body data-view="room" class="intro-active">
     <noscript>
       <section aria-label="Portfolio">
         <h1>Tereza Velikovská</h1>
@@ -103,6 +103,29 @@
     <div class="language-switch" role="region" aria-label="Jazyk" data-en-label="Language">
       <button type="button" lang="cs" data-language="cs" aria-label="Čeština" aria-pressed="true">CZ</button>
       <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">ENG</button>
+    </div>
+    <div class="room-intro">
+      <p class="intro-note">
+        <span class="intro-title">
+          <svg class="intro-rays" aria-hidden="true" viewBox="0 0 60 60" stroke-width="4.3">
+            <path d="M41 25Q32 17 26 6M28 34Q18 32 6 27M31 46L15 51"/>
+          </svg>
+          <span data-en="My">Moje</span>
+          <span class="intro-word">portfolio<svg aria-hidden="true" viewBox="0 0 290 19" stroke-width="3.5">
+            <path d="M3 14C50 4 158 -1 284 6 M54 17Q145 6 240 10"/>
+          </svg></span>
+        </span>
+        <span class="intro-instruction">
+          <span data-en="Click the monitor to open it.">otevřeš kliknutím na monitor.</span>
+          <span data-en="Tap the monitor to open it.">otevřeš klepnutím na monitor.</span>
+        </span>
+        <svg class="intro-arrow" aria-hidden="true" viewBox="0 0 160 102" stroke-width="3.35">
+          <path d="M154 3C167 42 129 63 102 53C81 45 97 24 113 37C133 55 96 87 6 95 M30 75Q18 89 6 95Q21 94.5 39 100"/>
+        </svg>
+        <svg class="intro-arrow tall" aria-hidden="true" viewBox="0 0 160 176" stroke-width="4.7">
+          <path d="M133 5C162 74 94 118 80 86C70 59 121 63 106 108C96 136 54 152 6 172 M27 144Q19 161 6 172Q23 169 39 171"/>
+        </svg>
+      </p>
     </div>
     <div class="props">
       <button type="button" class="lamp" aria-label="Stolní lampa" data-en-label="Desk lamp" aria-pressed="false"></button>
@@ -306,6 +329,7 @@
     <button class="monitor" type="button" aria-label="Otevřít portfolio" data-en-label="Open portfolio">
       <svg viewBox="0 0 347 227" aria-hidden="true">
         <path d="M10 1 H337 L346 13 V214 L337 226 H10 L1 214 V13 Z"/>
+        <path class="tap-rays" d="M168 49l1 -15 M149 56l-12 -10 M186 56l13 -9" stroke-linecap="round" stroke-width="7"/>
       </svg>
       <span class="interaction-label">portfolio</span>
     </button>

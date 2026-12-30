@@ -1,0 +1,176 @@
+/* Keep the room interactive under the shade, including the language switch. */
+.room-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(#17171aa8, #17171aa6 24%, #17171a87 56%, #17171a8a);
+  visibility: hidden;
+  opacity: 0;
+}
+.intro-active .room-intro {
+  visibility: visible;
+  opacity: 1;
+}
+.intro-active :is(.language-switch, .monitor) {
+  z-index: 3;
+}
+.intro-note {
+  --gold: #ffdf8b;
+  position: absolute;
+  top: calc(var(--monitor-top, 36dvh) - min(8.1dvh, 5.6vw));
+  left: 50%;
+  transform: translate(-50%, -100%);
+  margin: 0;
+  width: max-content;
+  white-space: nowrap;
+  text-align: center;
+  font:
+    min(7.5dvh, 5.25vw) / 1.28 'Tereza Hand',
+    sans-serif;
+  color: #fff9ed;
+  text-shadow: 0 2px 6px #21182673;
+  -webkit-text-stroke: 0.009em currentColor;
+}
+.intro-title {
+  position: relative;
+  display: block;
+  transform: rotate(-2deg);
+  width: max-content;
+  margin: auto;
+}
+.intro-word {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.06em;
+  color: var(--gold);
+}
+.intro-note svg {
+  position: absolute;
+  stroke: var(--gold);
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.intro-word svg {
+  left: -3%;
+  width: 106%;
+  top: 91%;
+}
+.intro-rays {
+  width: 0.81em;
+  right: 99%;
+  top: 2%;
+}
+.intro-instruction {
+  display: block;
+  font-size: 0.48em;
+  padding-top: 0.96em;
+  letter-spacing: 0.002em;
+  word-spacing: 0.085em;
+}
+.intro-instruction > :last-child {
+  display: none;
+}
+@media (pointer: coarse) {
+  .intro-instruction > :first-child {
+    display: none;
+  }
+  .intro-instruction > :last-child {
+    display: inline;
+  }
+}
+.intro-arrow {
+  width: 2.55em;
+  bottom: -1.68em;
+  left: calc(50% + 1.78em);
+  transform: rotate(-5deg);
+}
+.intro-arrow.tall {
+  display: none;
+}
+@media (max-aspect-ratio: 3/4) {
+  .intro-note {
+    font-size: min(9.25vw, 5.8dvh);
+    top: calc(var(--monitor-top, 41dvh) - min(17dvh, 35.5vw));
+  }
+  .intro-instruction {
+    font-size: 0.53em;
+    padding-top: 1.03em;
+  }
+  .intro-arrow {
+    display: none;
+  }
+  .intro-arrow.tall {
+    display: block;
+    width: 2.8em;
+    bottom: -3.48em;
+    left: calc(50% + 1.24em);
+    transform: none;
+  }
+}
+
+/* The cursor and accent strokes share the perspective of the real screen.
+   On hover or keyboard focus, show the normal portfolio label instead. */
+.monitor .tap-rays {
+  display: none;
+}
+.intro-active .monitor:not(:hover, :focus-visible, :active)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 74px;
+  height: 96px;
+  transform: translate(6px, 13px);
+  background: url('../assets/cursors/hand_pointer.png') center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.intro-active .monitor:not(:hover, :focus-visible, :active) svg {
+  opacity: 1;
+  stroke: #ffe69a;
+  stroke-width: 9;
+  fill: #20182355;
+  filter: drop-shadow(0 0 9px #ffd66385);
+}
+.intro-active .monitor:not(:hover, :focus-visible, :active) .tap-rays {
+  display: block;
+  stroke: #ffdf8a;
+}
+body.intro-active[data-view='room'] .paper:not([data-visited])::before {
+  animation: none;
+}
+body.intro-active[data-view='room'] .monitor:not([data-visited])::before {
+  background: radial-gradient(ellipse at 43% 36%, #ffd75f12, #ffda6526);
+  box-shadow:
+    inset 0 0 52px #ffc44d2d,
+    0 0 50px #ffd97347,
+    0 0 110px #ffc64221;
+  opacity: 1;
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room-intro {
+    transition:
+      opacity 300ms ease-out,
+      visibility 300ms;
+  }
+  .intro-active .intro-arrow {
+    animation: point-to-screen 1.9s ease-in-out infinite alternate;
+  }
+  body.intro-active[data-view='room'] .monitor:not([data-visited])::before {
+    animation: screen-pulse 1.9s ease-in-out infinite alternate;
+  }
+}
+@keyframes point-to-screen {
+  to {
+    translate: -0.07em 0.05em;
+  }
+}
+@keyframes screen-pulse {
+  to {
+    opacity: 0.38;
+  }
+}

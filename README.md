@@ -31,6 +31,10 @@ seznam `hasPart` v JSON-LD a krátký přehled v `noscript`. Identifikátor
 
 ## Prohlídka pokoje
 
+Po načtení ukazuje šipka na monitor. Kliknutím na něj rovnou otevřeš portfolio.
+Nápovědu skryješ také klávesou Esc, kliknutím do pokoje nebo posunutím pohledu prstem.
+Při přepnutí jazyka se přeloží a po návratu z plochy už se nezobrazí.
+
 Monitor a papír pulzují světle žlutě, dokud každý z nich poprvé neotevřeš.
 Při omezení pohybu je svit stálý. Po obnovení stránky se obě nápovědy vrátí.
 

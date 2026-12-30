@@ -153,6 +153,7 @@ export function roomCamera({ width, height, paperFit, inspecting, x, y, zoom, re
     sheet,
     place,
     still,
+    monitorTop: glassAxes[0][1] / glassAxes[0][2],
     glassWidth: Math.max(width, (height * deltaX[0]) / -deltaY[2]),
     paperFocus: inspecting ? zoom : 0,
   };

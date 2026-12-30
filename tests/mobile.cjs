@@ -49,6 +49,8 @@ async function run() {
       'Desktop media loaded in the room'
     );
     await page.locator('[data-language="en"]').tap();
+    const intro = page.locator('.room-intro');
+    assert.match(await intro.innerText(), /Tap the monitor to open it/);
     assert.match(await description.getAttribute('content'), /interactive 3D portfolio/);
     assert((await checkPaper(page)) < csTitle, 'The English title should have shorter strokes');
     assert.equal(await page.locator('.paper .interaction-label').textContent(), 'about me');
@@ -62,6 +64,7 @@ async function run() {
       'English label should fit on the paper'
     );
     await page.locator('.paper').tap();
+    assert(await intro.isHidden());
     const letter = page.locator('#letter');
     await letter.waitFor();
     assert.equal(await letter.locator('h1').textContent(), 'Hi, I’m Tereza!');
@@ -137,7 +140,9 @@ async function run() {
     await page.reload();
     await page.waitForSelector('body.placed');
     assert.equal(await page.locator('html').getAttribute('lang'), 'cs');
+    assert.match(await intro.innerText(), /otevřeš klepnutím na monitor/);
     await enter();
+    assert(await intro.isHidden());
     await page.locator('.shortcut[aria-controls="graphics"]').tap();
     const card = page.locator('[data-project="classic-fitness"]');
     await card.locator('img').evaluate((image) => image.decode());
