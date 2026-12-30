@@ -83,12 +83,11 @@ function shot(number) {
 }
 
 function board(name, numbers, title, caption, tool) {
-  const heading = caption
-    ? `<header><h2>${title}</h2><p>${caption}<span>${tool}</span></p></header>`
-    : '';
+  // Only bottle and poster mockups use cropped images. Labels are shown in full.
+  const mockups = numbers.every((number) => images[number - 1][2]);
   return `<section class="${name}" aria-label="${title}">
-    ${heading}
-    <div class="art-grid${caption ? ' mockups' : ''}">${numbers.map(shot).join('')}</div>
+    <header><h2>${title}</h2><p>${caption} <span>${tool} · <time datetime="2023">2023</time></span></p></header>
+    <div class="art-grid${mockups ? ' mockups' : ''}">${numbers.map(shot).join('')}</div>
   </section>`;
 }
 
@@ -172,7 +171,13 @@ function addDetail(reader, shots) {
 export function mount(pages, reader) {
   pages.classList.add('art-pages');
   pages.innerHTML = [
-    board('posters', [1, 2], t('Plakáty pro školní akce', 'Posters for school events')),
+    board(
+      'posters',
+      [1, 2],
+      t('Plakáty pro školní akce', 'Posters for school events'),
+      t('2 160 × 3 055 px', '2,160 × 3,055 px'),
+      'Adobe Photoshop'
+    ),
     board(
       'photo',
       [3, 4, 5],
@@ -187,12 +192,18 @@ export function mount(pages, reader) {
       t('Plakát pro školní akci', 'School event poster'),
       'Adobe Photoshop'
     ),
-    board('labels', [9, 10, 11, 12, 13], t('Etikety Aqualora', 'Aqualora labels')),
+    board(
+      'labels',
+      [9, 10, 11, 12, 13],
+      t('Etikety Aqualora', 'Aqualora labels'),
+      t('5 variant · 2 160 × 630 px', '5 variants · 2,160 × 630 px'),
+      'Adobe Illustrator'
+    ),
     board(
       'water',
       [14, 15, 16, 17, 18],
       'Aqualora',
-      t('Návrh etiket na PET lahve s vodou', 'Label design for PET water bottles'),
+      t('Etikety na PET lahve s vodou (1,5 l)', 'Labels for 1.5 L water bottles'),
       'Adobe Illustrator'
     ),
   ].join('');

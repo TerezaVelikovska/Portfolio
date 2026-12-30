@@ -16,7 +16,7 @@ export const projects = {
       'Aqualora labels',
       'Aqualora',
     ],
-    stylesheet: './assets/school/pocitacova-grafika/art.css',
+    stylesheet: './assets/school/pocitacova-grafika/art.css?v=2',
     load: () => import('./school-art.js'),
   },
   'classic-fitness': {

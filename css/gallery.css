@@ -196,9 +196,6 @@ body[data-view='desktop'] .gallery .reader {
   flex-direction: column;
   min-width: 0;
 }
-#school .project small {
-  text-wrap: balance;
-}
 #school .project img {
   aspect-ratio: 8 / 5;
   object-fit: contain;
@@ -217,9 +214,13 @@ body[data-view='desktop'] .gallery .reader {
 }
 .project small {
   margin: 3px 0 5px;
+  text-wrap: balance;
   font-size: clamp(13px, 1cqw, 16px);
   line-height: 1.35;
   color: #33313c;
+}
+.project small:not(:last-child) {
+  margin-bottom: 0;
 }
 .project::after,
 .reader-tools .projects-back::before {

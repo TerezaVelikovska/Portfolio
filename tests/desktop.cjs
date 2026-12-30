@@ -21,7 +21,9 @@ async function checkManual(page, win, action) {
   const rail = win.locator('.gallery-rail');
   const thumb = rail.locator('.scroll-thumb');
   const top = () => reader.evaluate((el) => el.scrollTop);
-  await action(win.locator('[data-project="classic-fitness"]'));
+  const card = win.locator('[data-project="classic-fitness"]');
+  assert.match(await card.textContent(), /fiktivní posilovnu ve Zlíně[\s\S]*2026.*Affinity a Figma/);
+  await action(card);
   const glass = win.locator('.crt');
   assert(await glass.isVisible());
   assert.deepEqual(await glass.boundingBox(), await win.boundingBox());

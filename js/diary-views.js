@@ -197,7 +197,7 @@ function boards({ bike, title, intro, menu, banner, tip }) {
   return `
     <section class="trip-cover" aria-label="${title}">
       <div class="trip-text">
-        <p class="trip-kicker">${image('logo_appka', '', 'svg')}${t('Aplikace pro Android', 'Android app')}</p>
+        <p class="trip-kicker">${image('logo_appka', '', 'svg')}${t('Android aplikace', 'Android app')} · 2024</p>
         <h2>${t('Cestovní<br>deníček', 'Travel<br>Diary')}</h2>
         <p>${t('Co zařídit před odjezdem, kde přespat a kolik utratit? Deset seznamů pro jednu cestu.', 'Ten lists for one trip. Plan what to do before you leave, where to stay and how much to spend.')}</p>
         <div class="trip-actions">
@@ -207,7 +207,7 @@ function boards({ bike, title, intro, menu, banner, tip }) {
       <div class="phone trip-film">
         <img src="${poster}" alt="${bike}">
       </div>
-      <p class="trip-caption">Android Studio <i></i> Java <i></i> Room</p>
+      <p class="trip-caption">Figma <i></i> Android Studio <i></i> Java <i></i> Room</p>
     </section>
     <section class="trip-intro" aria-label="${first}">
       <h2>${first}</h2>

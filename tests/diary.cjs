@@ -52,6 +52,16 @@ async function checkArt(page, win, activate) {
   const sections = win.locator('.art-pages > section');
   await sections.first().waitFor();
   assert.equal(await sections.count(), 5);
+  assert.deepEqual(await sections.locator('header time').allTextContents(), Array(5).fill('2023'));
+  assert.equal(await sections.locator('.art-grid.mockups').count(), 3);
+  for (const [name, tool] of [
+    ['posters', 'Adobe Photoshop'],
+    ['labels', 'Adobe Illustrator'],
+  ]) {
+    const section = win.locator('.art-pages .' + name);
+    assert((await section.locator('header').textContent()).includes(tool));
+    assert.equal(await section.locator('.mockups').count(), 0, 'Show complete artwork');
+  }
   await checkLayers(win);
   const shots = sections.locator('button.shot');
   assert.equal(await shots.count(), 18);
@@ -98,6 +108,7 @@ async function checkReader(win, activate) {
   assert.equal(await picker.locator('option').count(), 4);
   assert(await prev.isDisabled());
   const cover = sections.first();
+  assert.match(await cover.locator('.trip-kicker').textContent(), /2024/);
   const poster = cover.locator('.trip-film img');
   await poster.waitFor();
   await poster.evaluate((image) => image.decode());
@@ -190,13 +201,15 @@ async function check(browser, width, height) {
     const card = win.locator('[data-project="cestovni-denicek"]');
     await card.waitFor();
     assert.equal(await card.locator('span').textContent(), 'Android aplikace');
-    assert.equal(
-      await card.locator('small').textContent(),
-      'Design a kódování · Figma a Android Studio'
-    );
-    assert.equal(
-      await win.locator('[data-project="pocitacova-grafika"] small').textContent(),
-      'Plakáty a etikety · Adobe Photoshop a Adobe Illustrator'
+    const captions = await win.locator('.project small').allTextContents();
+    assert.deepEqual(
+      captions.map((text) => text.replaceAll('\u00a0', ' ')),
+      [
+        'Cestovní deníček · 2024',
+        'Design a kódování · Figma a Android Studio',
+        'Plakáty (2023) · Adobe Photoshop',
+        'Etikety Aqualora (2023) · Adobe Illustrator',
+      ]
     );
     assert(!assets.some((path) => /\/splash\.(mp4|svg)$/.test(path)), 'Animation requested on the grid');
     if (touch) await card.tap();

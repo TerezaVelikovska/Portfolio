@@ -109,6 +109,8 @@ async function checkOverview(browser, url) {
       .locator('[data-project]')
       .evaluateAll((nodes) => nodes.map((n) => n.dataset.project));
     const ids = data.hasPart.map((item) => item.url.split('#')[1]);
+    const years = data.hasPart.map((item) => item.dateCreated).filter(Boolean);
+    assert.deepEqual(years, ['2026', '2024', '2023']);
     assert.deepEqual([...ids].sort(), [...cards, 'portfolio'].sort());
     assert.equal(data.author.name, await page.locator('meta[name=author]').getAttribute('content'));
     for (const selector of ['head link[rel=alternate]', 'noscript a']) {
@@ -123,6 +125,7 @@ async function checkOverview(browser, url) {
       assert.deepEqual(await readIcons(), icons);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       const articles = page.locator('main article');
+      assert.deepEqual(await articles.locator('time').allTextContents(), years);
       assert.deepEqual(await articles.evaluateAll((nodes) => nodes.map((n) => n.id)), ids);
       if (lang === 'cs') {
         assert.deepEqual(

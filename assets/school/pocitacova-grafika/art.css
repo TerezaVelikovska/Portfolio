@@ -20,6 +20,7 @@
   box-shadow: 1px 2px 0 #27283499;
 }
 .art-pages .posters {
+  padding-block: 1.25cqw;
   background: #f7f7f5;
 }
 .art-pages header {
@@ -138,14 +139,11 @@
   .art-pages p {
     font-size: max(12px, 3.5cqw);
   }
-  .art-pages p span::before {
-    margin-inline: 0.65em;
-  }
-  .art-pages .water p span {
+  .art-pages p span {
     display: block;
     margin-top: 3px;
   }
-  .art-pages .water p span::before {
+  .art-pages p span::before {
     display: none;
   }
   .art-grid {
